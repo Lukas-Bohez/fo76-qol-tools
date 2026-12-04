@@ -18,6 +18,14 @@ mods and the game's own data files.
 - "Where do I buy this?": vendors per item with the chance they stock it, and floor-plan
   routes from the Whitespring fast travel point.
 - "Where do I pick this up?": placed spots for gatherable items with north-up floor plans.
+- Daily and weekly challenge list: add yours from the game's own challenge records (you
+  copy what your game shows; the active set is chosen by the server), tick them off, and
+  jump to the matching enemy route or item finder ("Kill Insects" leads to fixed bloodbug
+  spawns).
+- "This is unclear" notes, saved locally and shown again at the same route stop.
+- Always-on-top minimap (Ctrl+Alt+N) with place names, target, distance and direction.
+  You click where you are: it deliberately does not read the game's memory, so it does
+  not follow you.
 
 ## Technical notes
 
@@ -25,6 +33,8 @@ mods and the game's own data files.
   archives, including compressed records and localized strings.
 - `build_shops.py` computes walking routes over the game's navigation meshes and stock
   probabilities from leveled lists.
+- `build_challenges.py` extracts daily, weekly and other challenges with their counts, places fixed insect spawns on the map by
+  fitting world coordinates to known landmarks, and builds the minimap image.
 - `patch_weight.py` adds the weight limit by changing the AVM2 bytecode of **one method**
   in the loot mod's SWF. It refuses to run while the game is open or if already applied,
   checks that the bytecode diff contains only its own additions, writes nothing without
@@ -43,7 +53,7 @@ your own copy of the game and the mod.
 
 ## Usage
 
-Requirements: Windows, Fallout 76, Python 3 (Pillow for the two `build_*` scripts). The
+Requirements: Windows, Fallout 76, Python 3 (Pillow for the `build_*` scripts). The
 weight patch also needs Java and [JPEXS FFDec](https://github.com/jindrapetrik/jpexs-decompiler).
 Close the game first.
 
@@ -62,7 +72,7 @@ python patch_weight.py --install
 - This repository is a source showcase more than an installer. The companion app does not
   build from it alone: its guide text, map images and generated data are not included,
   because they come from the game or from third parties. `build_shops.py` also needs the
-  guide data and map image.
+  guide data and map image, and `build_challenges.py` the guide data.
 - Item names assume the English game. A game patch or mod update can break the tools.
 
 ## How it was built

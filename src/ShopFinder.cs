@@ -511,6 +511,20 @@ namespace AppalachiaGuide
    picture.Source=String.IsNullOrEmpty(current.Image)?null:Picture(shopArchive,current.Image);
   }
 
+  internal static List<string> ItemNames()
+  {
+   var shopNames=Json<List<Shop>>(Load("ShopData"),"shops.json").SelectMany(s=>s.Items);
+   return Json<PickupData>(Load("PickupData"),"pickups.json").Items.Keys.Union(shopNames).ToList();
+  }
+
+  // opened from a challenge: show where to pick the item up, or who sells it
+  internal void Ask(string item)
+  {
+   query.Text=item;
+   if(Gather(pickups,item).Count>0) gather.IsChecked=true;
+   else buy.IsChecked=true;
+  }
+
   internal string Verify()
   {
    var bubbles=results.Items.Cast<ShopResult>().FirstOrDefault();

@@ -11,6 +11,7 @@
 *.bak
 *.log
 guide-expansion-data.json
+challenges.json
 verify.txt*
 weight-build/
 __pycache__/

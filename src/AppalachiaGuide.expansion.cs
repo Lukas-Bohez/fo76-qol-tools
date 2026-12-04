@@ -41,6 +41,7 @@ namespace AppalachiaGuide
      var dispatcher=guide.Window.Dispatcher;
      if(!dispatcher.HasShutdownStarted) dispatcher.BeginInvoke(new Action(guide.Show));
     },null,Timeout.Infinite,false);
+    guide.RegisterMinimapKey();
     try { app.Run(guide.Window); }
     finally { listener.Unregister(null); }
    }
@@ -53,6 +54,8 @@ namespace AppalachiaGuide
    {
     var app=new Application();
     var guide=new GuideWindow(result==null?null:result+".jar-progress.json");
+    if(args.Length==3 && args[0]=="--ui-snapshot")
+    { new GuideWindow(args[1]+".jar.json").Snapshot(args[1],args[2]); return; }
     if(args.Length==2 && args[0]=="--shop-snapshot") { new ShopWindow().Snapshot(args[1],"salt, pepper",true); return; }
     if(result!=null)
     {
@@ -109,7 +112,7 @@ namespace AppalachiaGuide
   public MapRegion SkylineMap { get; set; }
  }
 
- internal sealed class GuideWindow
+ internal sealed partial class GuideWindow
  {
   private const double CanvasSize=660;
   private const double CoordinateSize=4096;
@@ -165,12 +168,14 @@ namespace AppalachiaGuide
    fullMap=LoadImage("GuideMap");
    skylineMap=LoadImage("SkylineMap");
    LoadJarProgress();
+   LoadCompanion(progressPath);
 
    var landmarks=new List<Landmark> { new Landmark { Name="Choose your location" } };
    landmarks.AddRange(data.Landmarks);
    origin.ItemsSource=landmarks;
    origin.SelectedIndex=0;
    Bind();
+   BindCompanion();
    selected=data.Targets.First(x => x.Id=="eggs");
    RefreshTargets();
   }
@@ -456,11 +461,12 @@ namespace AppalachiaGuide
    copyButton.IsEnabled=stop!=null;
    cameraButton.IsEnabled=selected!=null && selected.Id=="camera";
    stopTitle.Text=stop!=null?stop.Display:selected==null||selected.Stops.Count==0?"":"All known stops checked";
-   stopDetail.Text=stop!=null?stop.Detail:"";
+   stopDetail.Text=stop!=null?stop.Detail+NotesFor(stop):"";
    mapStatus.Text=IsJarRoute && jarProgressError?"Could not save jar progress.": 
       IsJarRoute?"Gold is the selected jar. Click a pin to select it.":
-      "Gold is the selected stop. Blue is your chosen landmark.";
+      "Gold is the selected stop. Blue is you or your landmark. Right-click the map to set where you are.";
    RefreshDots();
+   RefreshMinimap();
   }
 
   private void MarkCurrentChecked()
@@ -590,7 +596,7 @@ namespace AppalachiaGuide
    if(merged!="[Archive]\nsResourceArchive2List=SeventySix - A.ba2, SeventySix - B.ba2, UniMap.ba2, AppalachiaQuests.ba2\n[MapMenu]")
     throw new Exception("Archive sync must preserve custom archive order and other INI sections");
    var finder=new ShopWindow();
-   return finder.Verify()+"; existing routes, three camera stages, glass, enemy search, compact mode, 150 jars, regional map, saved checkoffs and pet guide";
+   return finder.Verify()+VerifyCompanion()+"; existing routes, three camera stages, glass, enemy search, compact mode, 150 jars, regional map, saved checkoffs and pet guide";
   }
  }
 }

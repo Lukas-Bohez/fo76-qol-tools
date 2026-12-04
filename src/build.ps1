@@ -1,7 +1,7 @@
 # Builds "Appalachia Guide.new.exe" next to this script, then runs its built-in self test.
 $p = $PSScriptRoot
 # these are generated from your own game install or supplied by you; see the README
-$missing = "guide-expansion-data.json", "guide-background.jpg", "guide-skyline.jpg", "shops.zip", "pickups.zip" |
+$missing = "guide-expansion-data.json", "guide-background.jpg", "guide-skyline.jpg", "shops.zip", "pickups.zip", "challenges.json", "minimap.jpg" |
   Where-Object { -not (Test-Path "$p\$_") }
 if ($missing) { Write-Error "Missing build inputs: $($missing -join ', ')"; exit 1 }
 $f = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
@@ -11,7 +11,8 @@ $f = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
   "/resource:$p\Guide.expansion.xaml,GuideLayout" "/resource:$p\guide-expansion-data.json,GuideData" `
   "/resource:$p\guide-background.jpg,GuideMap" "/resource:$p\guide-skyline.jpg,SkylineMap" `
   "/resource:$p\shops.zip,ShopData" "/resource:$p\pickups.zip,PickupData" `
-  "$p\AppalachiaGuide.expansion.cs" "$p\PatchArchives.cs" "$p\ShopFinder.cs"
+  "/resource:$p\challenges.json,Challenges" "/resource:$p\minimap.jpg,MiniMap" `
+  "$p\AppalachiaGuide.expansion.cs" "$p\PatchArchives.cs" "$p\ShopFinder.cs" "$p\Companion.cs"
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 $proof = "$p\verify.txt"
 Remove-Item "$proof*" -ErrorAction SilentlyContinue

@@ -47,6 +47,31 @@
    <Border Background="#1B2A21" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="11">
     <ScrollViewer x:Name="FinderScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
      <StackPanel Margin="14">
+      <Border BorderBrush="{StaticResource Gold}" BorderThickness="1" CornerRadius="8" Padding="9,7,9,3" Margin="0,0,0,10">
+       <StackPanel>
+        <TextBlock Text="Mijn dailies &amp; weeklies" FontWeight="SemiBold" Foreground="{StaticResource Gold}"/>
+        <TextBlock x:Name="ChallengeName" FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,1,0,6"/>
+        <ListBox x:Name="ChallengeList" MaxHeight="116" FontSize="12" Margin="0,0,0,6" Background="#17241C" BorderBrush="{StaticResource Line}" Foreground="#F6EFDC" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+         <ListBox.ItemTemplate>
+          <DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap"/></DataTemplate>
+         </ListBox.ItemTemplate>
+        </ListBox>
+        <WrapPanel x:Name="ChallengeHelp"/>
+        <WrapPanel TextElement.FontSize="12">
+         <Button x:Name="AddDaily" Content="+ Daily"/>
+         <Button x:Name="AddWeekly" Content="+ Weekly"/>
+         <Button x:Name="ChallengeDone" Content="Klaar ✓"/>
+         <Button x:Name="ChallengeRemove" Content="Verwijder"/>
+         <Button x:Name="ClearDaily" Content="Wis dailies"/>
+         <Button x:Name="ClearWeekly" Content="Wis weeklies"/>
+        </WrapPanel>
+        <WrapPanel>
+         <Button x:Name="ReportUnclear" Content="⚠ Onduidelijk"/>
+         <Button x:Name="ShowNotes" Content="Notities"/>
+         <Button x:Name="ShowMinimap" Content="Minimap"/>
+        </WrapPanel>
+       </StackPanel>
+      </Border>
       <TextBlock Text="Find item, enemy or quest" FontWeight="SemiBold" Margin="0,0,0,4"/>
       <TextBox x:Name="Query" Padding="9,7" Height="35" Background="#E9EBDE" Foreground="#16271C" BorderThickness="0" AutomationProperties.Name="Search for a target"/>
       <ListBox x:Name="Targets" Height="82" Margin="0,5,0,10" Background="#17241C" BorderBrush="{StaticResource Line}" Foreground="#F6EFDC"
@@ -95,7 +120,7 @@
        <Canvas x:Name="MapDots" Width="660" Height="660" Background="Transparent"/>
       </Grid>
      </Viewbox>
-     <TextBlock Grid.Row="1" x:Name="MapStatus" Foreground="{StaticResource Muted}" FontSize="13" Margin="0,9,0,1" Text="Gold is the selected stop. Blue is your chosen landmark."/>
+     <TextBlock Grid.Row="1" x:Name="MapStatus" Foreground="{StaticResource Muted}" FontSize="13" Margin="0,9,0,1" Text="Gold is the selected stop. Blue is your chosen landmark. Right-click the map to set where you are."/>
     </Grid>
    </Border>
   </Grid>
