@@ -1,0 +1,80 @@
+# Fallout 76 quality-of-life tools
+
+Add-ons I put together for my own Fallout 76 setup, built on top of existing community
+mods and the game's own data files.
+
+## What it does
+
+**Filtered quick loot** (extends Invent-O-Matic Stash)
+
+- Loots caps, 5.56 rounds, Stimpaks, bobby pins and the junk needed to craft Handmade
+  Rifles and their ammo, from corpses and containers.
+- Stops taking junk once it would push you past 90% of carry weight. Supplies are still taken.
+- The junk list is generated from the game's records (which item scraps into which
+  component), with weight limits per component, not typed by hand.
+
+**Appalachia Guide** (Windows companion app, C# / WPF)
+
+- "Where do I buy this?": vendors per item with the chance they stock it, and floor-plan
+  routes from the Whitespring fast travel point.
+- "Where do I pick this up?": placed spots for gatherable items with north-up floor plans.
+
+## Technical notes
+
+- `esm.py` is a small read-only parser for the game's `SeventySix.esm` records and BA2
+  archives, including compressed records and localized strings.
+- `build_shops.py` computes walking routes over the game's navigation meshes and stock
+  probabilities from leveled lists.
+- `patch_weight.py` adds the weight limit by changing the AVM2 bytecode of **one method**
+  in the loot mod's SWF. It refuses to run while the game is open or if already applied,
+  checks that the bytecode diff contains only its own additions, writes nothing without
+  `--install`, and backs up the archive first.
+
+## Working within existing projects
+
+The loot features extend **Invent-O-Matic Stash** by
+[manson_ew2](https://www.nexusmods.com/fallout76/mods/698), in its
+[unofficial version by MsZelia](https://www.nexusmods.com/fallout76/mods/2335). The goal
+was to change as little of it as possible: configuration where that was enough, and a
+single targeted patch where it was not. All credit for the mod itself goes to its authors.
+
+**No third-party mod files, decompiled code or game assets are included here.** You need
+your own copy of the game and the mod.
+
+## Usage
+
+Requirements: Windows, Fallout 76, Python 3 (Pillow for the two `build_*` scripts). The
+weight patch also needs Java and [JPEXS FFDec](https://github.com/jindrapetrik/jpexs-decompiler).
+Close the game first.
+
+```powershell
+$env:FO76_DIR = "C:\Program Files (x86)\Steam\steamapps\common\Fallout76"
+$env:FFDEC_JAR = "C:\path\to\ffdec-cli.jar"
+cd src
+python loot_junk.py            # preview the junk list
+python loot_junk.py --install  # write it to the mod's config (with backup)
+python patch_weight.py         # dry run of the weight limit patch
+python patch_weight.py --install
+```
+
+## Limits
+
+- This repository is a source showcase more than an installer. The companion app does not
+  build from it alone: its guide text, map images and generated data are not included,
+  because they come from the game or from third parties. `build_shops.py` also needs the
+  guide data and map image.
+- Item names assume the English game. A game patch or mod update can break the tools.
+
+## How it was built
+
+I set the requirements and playtested in game; most of the code was written with AI coding
+assistants (Claude Code and OpenAI Codex).
+
+## Disclaimer
+
+Unofficial and not affiliated with or endorsed by Bethesda. Fallout 76 does not officially
+support mods; use at your own risk.
+
+## License
+
+MIT for the code in this repository. See [LICENSE](LICENSE).

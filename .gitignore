@@ -1,0 +1,16 @@
+# generated, game-derived or third-party files: never commit
+*.exe
+*.swf
+*.ba2
+*.esm
+*.zip
+*.jpg
+*.png
+*.as
+*.pcode
+*.bak
+*.log
+guide-expansion-data.json
+verify.txt*
+weight-build/
+__pycache__/
