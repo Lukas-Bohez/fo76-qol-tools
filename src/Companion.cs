@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -11,6 +12,7 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 using System.Windows.Shapes;
 
 // Following a challenge, noting unclear things, and the minimap.
@@ -74,6 +76,55 @@ namespace AppalachiaGuide
   public string Label { get; set; }
   public string TargetId { get; set; }
   public string Item { get; set; }
+ }
+
+ public class PlacePoint
+ {
+  public double X { get; set; }
+  public double Y { get; set; }
+  public string Near { get; set; }
+
+  // finder place name -> position on the map; interiors point at their outside door
+  internal static Dictionary<string,PlacePoint> Load()
+  {
+   using(var stream=Program.Resource("Places"))
+   using(var reader=new StreamReader(stream))
+    return new JavaScriptSerializer{MaxJsonLength=Int32.MaxValue}.Deserialize<Dictionary<string,PlacePoint>>(reader.ReadToEnd());
+  }
+ }
+
+ // The map mod in the game reads this small file and puts your waypoint there.
+ internal static class GamePin
+ {
+  internal const string FileName="AppalachiaGuidePin.xml";
+  internal static readonly TimeSpan Lifetime=TimeSpan.FromMinutes(10);
+
+  // FO76_DIR if set, otherwise the game is looked up in Steam's library list
+  internal static string DataFolder()
+  {
+   var roots=new List<string>();
+   var chosen=Environment.GetEnvironmentVariable("FO76_DIR");
+   if(!String.IsNullOrEmpty(chosen)) roots.Add(chosen);
+   var steam=Microsoft.Win32.Registry.GetValue(@"HKEY_CURRENT_USER\Software\Valve\Steam","SteamPath",null) as string;
+   if(steam!=null)
+   {
+    var libraries=new List<string>{steam};
+    var list=System.IO.Path.Combine(steam,@"steamapps\libraryfolders.vdf");
+    if(File.Exists(list))
+     foreach(System.Text.RegularExpressions.Match found in Regex.Matches(File.ReadAllText(list),"\"path\"\\s+\"([^\"]+)\""))
+      libraries.Add(found.Groups[1].Value.Replace(@"\\",@"\"));
+    roots.AddRange(libraries.Select(l=>System.IO.Path.Combine(l,@"steamapps\common\Fallout76")));
+   }
+   return roots.Select(r=>System.IO.Path.Combine(r,"Data"))
+       .FirstOrDefault(d=>File.Exists(System.IO.Path.Combine(d,"SeventySix.esm")));
+  }
+
+  internal static string Xml(string name,double x,double y)
+  {
+   var stamp=(long)(DateTime.UtcNow-new DateTime(1970,1,1,0,0,0,DateTimeKind.Utc)).TotalMilliseconds;
+   return "<pin x=\""+Math.Round(x).ToString(CultureInfo.InvariantCulture)+"\" y=\""+Math.Round(y).ToString(CultureInfo.InvariantCulture)+
+       "\" t=\""+stamp.ToString(CultureInfo.InvariantCulture)+"\" name=\""+System.Security.SecurityElement.Escape(name)+"\"/>";
+  }
  }
 
  internal static class Theme
@@ -204,6 +255,7 @@ namespace AppalachiaGuide
   public Window Window { get; private set; }
   public Action<double,double> Placed;
   public Action Next;
+  public Action Waypoint;
   private readonly List<Landmark> places;
 
   internal Minimap(BitmapSource map,double metersPerUnit,List<Landmark> places)
@@ -216,6 +268,7 @@ namespace AppalachiaGuide
    bar.Children.Add(Theme.Button("  +  ",()=>Zoom(-1)));
    bar.Children.Add(Theme.Button("  −  ",()=>Zoom(1)));
    bar.Children.Add(Theme.Button("Gezien · volgende",()=>{ if(Next!=null) Next(); }));
+   bar.Children.Add(Theme.Button("Waypoint in spel",()=>{ if(Waypoint!=null) Waypoint(); }));
    root.Children.Add(bar);
    root.Children.Add(canvas);
    root.Children.Add(status);
@@ -333,6 +386,9 @@ namespace AppalachiaGuide
   private BitmapSource minimapImage;
   private Landmark me;
   private Action<Window> present=window=>window.ShowDialog();
+  private Dictionary<string,PlacePoint> places;
+  private string pinPath;
+  private DispatcherTimer pinExpiry;
 
   private void LoadCompanion(string testPath)
   {
@@ -346,6 +402,68 @@ namespace AppalachiaGuide
    if(followed.Items==null) followed.Items=new List<Challenge>();
    notes=Store.Load<List<Note>>(notesPath);
    AddSpawnPoints();
+   places=PlacePoint.Load();
+   var gameData=testPath==null?GamePin.DataFolder():null;
+   pinPath=testPath!=null?testPath+".pin.xml":gameData==null?null:System.IO.Path.Combine(gameData,GamePin.FileName);
+   if(pinPath!=null && File.Exists(pinPath) && DateTime.UtcNow-File.GetLastWriteTimeUtc(pinPath)>GamePin.Lifetime) DeletePin();
+  }
+
+  private void DeletePin()
+  {
+   if(pinExpiry!=null) pinExpiry.Stop();
+   try { if(pinPath!=null) File.Delete(pinPath); }
+   catch(IOException) {}
+   catch(UnauthorizedAccessException) {}
+  }
+
+  internal bool SetGameWaypoint(string name,double x,double y)
+  {
+   bool written=false;
+   if(pinPath!=null)
+    try { File.WriteAllText(pinPath,GamePin.Xml(name,x,y)); written=true; }
+    catch(IOException) {}
+    catch(UnauthorizedAccessException) {}
+   if(written)
+   {
+    if(pinExpiry==null)
+    {
+     pinExpiry=new DispatcherTimer{Interval=GamePin.Lifetime};
+     pinExpiry.Tick+=(sender,args)=>DeletePin();
+    }
+    pinExpiry.Stop();
+    pinExpiry.Start();
+   }
+   mapStatus.Text=written?"Waypoint voor "+name+" klaargezet. Open binnen 10 minuten je kaart in het spel (M)."
+       :"Kon de waypoint niet in de spelmap zetten.";
+   return written;
+  }
+
+  private void WaypointToStop()
+  {
+   var stop=stops.SelectedItem as Stop;
+   if(IsJarRoute) mapStatus.Text="Voor de jars op de Skyline-kaart werkt de waypoint niet.";
+   else if(stop!=null) SetGameWaypoint(stop.Name,stop.X,stop.Y);
+   else mapStatus.Text="Kies eerst een stop in de route.";
+  }
+
+  // show a finder result on the guide's map and hand it to the game
+  internal void ShowPlace(string name,double x,double y,string detail)
+  {
+   if(compact) ToggleCompact();
+   data.Targets.RemoveAll(t=>t.Id=="found");
+   var target=new Target{Id="found",Name="Gevonden plek",Kind="Plek",Source="",Atlas="Uit 'Waar vind ik?'",
+       Guide="Goud op de kaart is de plek.",Stops=new List<Stop>{new Stop{Name=name,Label=name,Detail=detail,X=x,Y=y}}};
+   data.Targets.Add(target);
+   query.Text="";
+   RefreshTargets();
+   targets.SelectedItem=target;
+   targets.ScrollIntoView(target);
+   SetGameWaypoint(name,x,y);
+   if(Window.IsVisible)
+   {
+    if(Window.WindowState==WindowState.Minimized) Window.WindowState=WindowState.Normal;
+    Window.Activate();
+   }
   }
 
   // fixed spawn points from the game files go first in the matching enemy route
@@ -380,6 +498,7 @@ namespace AppalachiaGuide
    Get<Button>("ReportUnclear").Click+=(sender,args)=>ReportUnclear();
    Get<Button>("ShowNotes").Click+=(sender,args)=>ShowNotes();
    Get<Button>("ShowMinimap").Click+=(sender,args)=>ToggleMinimap();
+   Get<Button>("GameWaypoint").Click+=(sender,args)=>WaypointToStop();
    dots.MouseRightButtonUp+=(sender,args)=>{
     if(IsJarRoute) return;
     var at=args.GetPosition(dots);
@@ -657,6 +776,7 @@ namespace AppalachiaGuide
    minimap=new Minimap(minimapImage,challenges.MetersPerUnit,data.Landmarks);
    minimap.Placed=SetMyPlace;
    minimap.Next=MarkCurrentChecked;
+   minimap.Waypoint=WaypointToStop;
    minimap.Window.Closed+=(sender,args)=>minimap=null;
    return minimap;
   }
@@ -671,7 +791,8 @@ namespace AppalachiaGuide
   private void RefreshMinimap()
   {
    if(minimap==null) return;
-   minimap.Update(SelectedOrigin(),stops.SelectedItem as Stop,stops.Items.Cast<Stop>());
+   if(IsJarRoute) minimap.Update(null,null,new Stop[0]);
+   else minimap.Update(SelectedOrigin(),stops.SelectedItem as Stop,stops.Items.Cast<Stop>());
   }
 
   [DllImport("user32.dll")] private static extern bool RegisterHotKey(IntPtr window,int id,uint modifiers,uint key);
@@ -689,6 +810,18 @@ namespace AppalachiaGuide
    // the button only names the key when Windows really gave it to us
    if(RegisterHotKey(handle,id,0x0001|0x0002,0x4E)) Get<Button>("ShowMinimap").Content="Minimap  (Ctrl+Alt+N)";
    Window.Closed+=(sender,args)=>UnregisterHotKey(handle,id);
+  }
+
+  // the finder's own button must reach the same code
+  private void OpenShopsForTest()
+  {
+   var finder=new ShopWindow();
+   var shown="";
+   finder.ShowOnMap=(name,x,y,detail)=>shown=name;
+   finder.Ask("InstaMash");
+   finder.Locate();
+   if(shown!="Ingang Vault 79") throw new Exception("Finder map button: "+shown);
+   finder.Window.Close();
   }
 
   private string VerifyCompanion()
@@ -727,9 +860,18 @@ namespace AppalachiaGuide
    if(minimap.Drawn<3||SelectedOrigin().Name!=MyPlace) throw new Exception("Minimap");
    SetMyPlace(1000,1000);
    if(SelectedOrigin().X!=1000) throw new Exception("Moving my place");
+   var vault=places["Binnen: Vault 79"];
+   ShowPlace("Ingang Vault 79",vault.X,vault.Y,"");
+   if(selected==null||selected.Id!="found"||((Stop)stops.SelectedItem).X!=vault.X) throw new Exception("Show on map");
+   var pin=System.Xml.Linq.XElement.Parse(File.ReadAllText(pinPath));
+   if((double)pin.Attribute("x")!=vault.X||(double)pin.Attribute("y")!=vault.Y||(string)pin.Attribute("name")!="Ingang Vault 79")
+    throw new Exception("Waypoint file");
+   DeletePin();
+   if(File.Exists(pinPath)) throw new Exception("Waypoint cleanup");
+   OpenShopsForTest();
    File.Delete(challengePath);
    File.Delete(notesPath);
-   return "; challenge following, notes and minimap";
+   return "; challenge following, notes, minimap and show-on-map waypoint";
   }
 
   // picture of the main window and minimap, to check the layout without opening anything

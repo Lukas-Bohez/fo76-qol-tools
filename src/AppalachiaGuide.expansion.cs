@@ -56,7 +56,7 @@ namespace AppalachiaGuide
     var guide=new GuideWindow(result==null?null:result+".jar-progress.json");
     if(args.Length==3 && args[0]=="--ui-snapshot")
     { new GuideWindow(args[1]+".jar.json").Snapshot(args[1],args[2]); return; }
-    if(args.Length==2 && args[0]=="--shop-snapshot") { new ShopWindow().Snapshot(args[1],"salt, pepper",true); return; }
+    if(args.Length>=2 && args[0]=="--shop-snapshot") { new ShopWindow().Snapshot(args[1],args.Length>2?args[2]:"salt, pepper",true); return; }
     if(result!=null)
     {
      File.WriteAllText(result,guide.Verify());
@@ -302,6 +302,7 @@ namespace AppalachiaGuide
    {
     shops=new ShopWindow();
     shops.Window.Closed+=(sender,args)=>shops=null;
+    shops.ShowOnMap=ShowPlace;
     shops.Window.Show();
    }
    shops.Window.Topmost=Window.Topmost;

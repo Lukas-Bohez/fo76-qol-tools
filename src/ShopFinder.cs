@@ -101,7 +101,8 @@ namespace AppalachiaGuide
   {
    get { return String.Join(", ",Spots.GroupBy(s=>s.Item).Select(g=>g.Count()+"× "+g.Key).ToArray()); }
   }
-  public string Display { get { return Place.Name+"\n"+Counts; } }
+  public string Near { get; set; }
+  public string Display { get { return Place.Name+(Near==null?"":"\ningang bij "+Near)+"\n"+Counts; } }
  }
 
  internal sealed class ShopWindow
@@ -116,7 +117,9 @@ namespace AppalachiaGuide
   private readonly ListBox results=new ListBox();
   private readonly Image picture=new Image();
   private readonly TextBlock title=new TextBlock(),steps=new TextBlock(),stock=new TextBlock();
-  private readonly Button previous=new Button(),next=new Button();
+  private readonly Button previous=new Button(),next=new Button(),locate=new Button();
+  private readonly Dictionary<string,PlacePoint> places=PlacePoint.Load();
+  internal Action<string,double,double,string> ShowOnMap;
   private readonly RadioButton gather=new RadioButton(),buy=new RadioButton();
   private int page;
   public Window Window { get; private set; }
@@ -239,7 +242,11 @@ namespace AppalachiaGuide
    var bar=new DockPanel{Margin=new Thickness(0,0,0,8)};
    next.Content="Volgende stap ▶";
    previous.Content="◀ Vorige";
-   foreach(var button in new[]{next,previous})
+   locate.Content="Toon op kaart";
+   locate.ToolTip="Laat de plek zien in de Guide en zet er een waypoint op in het spel";
+   locate.Background=Gold;
+   locate.FontWeight=FontWeights.SemiBold;
+   foreach(var button in new[]{locate,next,previous})
    {
     button.Padding=new Thickness(12,5,12,5);
     button.Margin=new Thickness(8,0,0,0);
@@ -275,6 +282,7 @@ namespace AppalachiaGuide
    results.SelectionChanged+=(sender,args)=>{ page=0; Render(); };
    previous.Click+=(sender,args)=>{ page--; Render(); };
    next.Click+=(sender,args)=>{ page++; Render(); };
+   locate.Click+=(sender,args)=>Locate();
    Window.PreviewKeyDown+=(sender,args)=>{ if(args.Key==Key.Escape) { Window.Close(); args.Handled=true; } };
   }
 
@@ -462,9 +470,42 @@ namespace AppalachiaGuide
    context.DrawText(shown,at);
   }
 
+  // the selected result as a map position, or null when the game files give none
+  private PlacePoint Position(out string name,out string detail)
+  {
+   var found=results.SelectedItem as PickupResult;
+   var shop=results.SelectedItem as ShopResult;
+   var key=found!=null?found.Place.Name:shop!=null?shop.Shop.Place:null;
+   name=detail="";
+   PlacePoint point;
+   if(key==null||!places.TryGetValue(key,out point)) return null;
+   bool inside=key.StartsWith("Binnen: ",StringComparison.Ordinal);
+   name=inside?"Ingang "+key.Substring(8):shop!=null?point.Near:key;
+   detail=(shop!=null?"Verkoper: "+shop.Shop.Name+" ("+shop.Shop.Place+").":found.Counts+".")+
+       (inside?" De ingang is bij "+point.Near+". Binnen volg je de plattegrond uit 'Waar vind ik?'.":"");
+   return point;
+  }
+
+  internal void Locate()
+  {
+   string name,detail;
+   var point=Position(out name,out detail);
+   if(point!=null && ShowOnMap!=null) ShowOnMap(name,point.X,point.Y,detail);
+  }
+
   private void Search()
   {
-   if(gather.IsChecked==true) results.ItemsSource=Gather(pickups,query.Text);
+   if(gather.IsChecked==true)
+   {
+    var gathered=Gather(pickups,query.Text);
+    foreach(var entry in gathered)
+    {
+     PlacePoint point;
+     if(entry.Place.Name.StartsWith("Binnen: ",StringComparison.Ordinal) && places.TryGetValue(entry.Place.Name,out point))
+      entry.Near=point.Near;
+    }
+    results.ItemsSource=gathered;
+   }
    else results.ItemsSource=Find(shops,query.Text);
    results.SelectedIndex=results.Items.Count>0?0:-1;
    if(results.Items.Count>0) results.ScrollIntoView(results.SelectedItem);
@@ -477,11 +518,14 @@ namespace AppalachiaGuide
    var found=results.SelectedItem as PickupResult;
    var result=results.SelectedItem as ShopResult;
    previous.Visibility=next.Visibility=gather.IsChecked==true?Visibility.Collapsed:Visibility.Visible;
+   string placeName,placeDetail;
+   locate.IsEnabled=Position(out placeName,out placeDetail)!=null;
    if(found!=null)
    {
     title.Text=found.Place.Name+" · "+found.Counts;
     picture.Source=Draw(found);
-    steps.Text=(found.Place.StartLabel=="Ingang"?"Begin bij de ingang van dit gebouw.":"Fast travel naar "+found.Place.Name+". Begin bij de blauwe stip.")+
+    steps.Text=(found.Place.StartLabel=="Ingang"?"Begin bij de ingang van dit gebouw"+(found.Near==null?".":". Het gebouw vind je bij "+found.Near+".")+
+        " Klik 'Toon op kaart' voor de weg ernaartoe.":"Fast travel naar "+found.Place.Name+". Begin bij de blauwe stip.")+
         " Boven op het plaatje is noord.\n"+String.Join("\n",Directions(found).ToArray());
     stock.Text="Vaste vindplaatsen uit je spelbestanden. Leeg? Dan heb jij of iemand anders het net gepakt, probeer de volgende plek. "+
         "Koelkasten en keukenkastjes in de buurt kunnen extra bevatten.";

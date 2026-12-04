@@ -26,6 +26,10 @@ mods and the game's own data files.
 - Always-on-top minimap (Ctrl+Alt+N) with place names, target, distance and direction.
   You click where you are: it deliberately does not read the game's memory, so it does
   not follow you.
+- "Show on map": a finder result or route stop appears on the Guide's map (indoor places
+  at their outside entrance), and the in-game map places your waypoint there the next
+  time it is open. The Guide only writes a small file that expires after ten minutes; the
+  map mod reads it.
 
 ## Technical notes
 
@@ -35,6 +39,10 @@ mods and the game's own data files.
   probabilities from leveled lists.
 - `build_challenges.py` extracts daily, weekly and other challenges with their counts, places fixed insect spawns on the map by
   fitting world coordinates to known landmarks, and builds the minimap image.
+- `build_places.py` resolves interiors to the door outside, also through other interiors.
+- `patch_pin.py` adds the waypoint reader to the map script. It sits on top of my
+  challenge-waypoint map mod, which is not included because it is built from a
+  decompiled third-party script; the added code is all in this file.
 - `patch_weight.py` adds the weight limit by changing the AVM2 bytecode of **one method**
   in the loot mod's SWF. It refuses to run while the game is open or if already applied,
   checks that the bytecode diff contains only its own additions, writes nothing without

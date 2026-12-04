@@ -98,6 +98,7 @@
        <Button x:Name="Checked" Content="Checked · next" Background="#FFD98B" Foreground="#17241C" BorderBrush="#FFD98B"/>
        <Button x:Name="CameraStep" Content="Found camera · find bench" Visibility="Collapsed"/>
        <Button x:Name="CameraBack" Content="Previous camera step" Visibility="Collapsed"/>
+       <Button x:Name="GameWaypoint" Content="Waypoint in spel"/>
        <Button x:Name="Reset" Content="Reset stops"/>
       </WrapPanel>
       <TextBlock x:Name="StopTitle" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource Gold}" Margin="0,7,0,3"/>
