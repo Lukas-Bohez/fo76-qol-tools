@@ -31,6 +31,16 @@ mods and the game's own data files.
   time it is open. The Guide only writes a small file that expires after ten minutes; the
   map mod reads it.
 
+**In-game challenge list** (map screen)
+
+- Press K on the map to list your unfinished daily, weekly and tracked challenges, as the
+  game reports them, with progress and the suggested spot.
+- Click one, or use the arrow keys and Enter, to place the waypoint. Nothing is chosen
+  for you.
+
+The newest map features (this list and "Show on map") compile and pass the script
+comparison checks, but have not been verified in game yet.
+
 ## Technical notes
 
 - `esm.py` is a small read-only parser for the game's `SeventySix.esm` records and BA2
@@ -43,6 +53,9 @@ mods and the game's own data files.
 - `patch_pin.py` adds the waypoint reader to the map script. It sits on top of my
   challenge-waypoint map mod, which is not included because it is built from a
   decompiled third-party script; the added code is all in this file.
+- `patch_picker.py` adds the challenge list on top of that, drawn in ActionScript. It
+  blocks map input while open and refuses to install if anything outside the intended
+  lines changed.
 - `patch_weight.py` adds the weight limit by changing the AVM2 bytecode of **one method**
   in the loot mod's SWF. It refuses to run while the game is open or if already applied,
   checks that the bytecode diff contains only its own additions, writes nothing without
