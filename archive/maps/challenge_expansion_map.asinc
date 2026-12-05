@@ -1,0 +1,389 @@
+      private function appalachiaChallengeRows() : Array
+      {
+         var result:Array = [];
+         var provider:Object = BSUIDataManager.GetDataFromClient("ChallengeData");
+         var info:Object = BSUIDataManager.GetDataFromClient("AccountInfoData");
+         var hasFO1:Boolean = info != null && info.data != null && (info.data.hasZeus || info.data.hasFO1Preview);
+         var category:Object;
+         var row:Object;
+         var ready:Boolean = false;
+         if(provider != null && provider.data != null && provider.data.categories is Array)
+         {
+            for each(category in provider.data.categories)
+            {
+               if(category == null || !category.isDisplayed || !(category.challenges is Array)) continue;
+               if(category.challenges.length > 0) ready = true;
+               for each(row in category.challenges)
+               {
+                  if(row == null || row.text == null || (row.isFO1st && !hasFO1) ||
+                        Number(row.currentValue) >= Number(row.thresholdValue)) continue;
+                  result.push({name:String(row.text),id:uint(row.ID),categoryType:int(category.type),
+                     categoryName:category.text == null ? "" : String(category.text),
+                     tracked:Boolean(row.isTracked),progressValue:row.currentValue,progressTotal:row.thresholdValue,
+                     subGoals:row.subChallenges as Array});
+               }
+            }
+            if(ready) return result;
+         }
+         provider = BSUIDataManager.GetDataFromClient("ChallengeTrackerData");
+         var tracked:Array = provider != null && provider.data != null ? provider.data.challenges as Array : this.appalachiaTracked;
+         if(tracked == null) return result;
+         for each(row in tracked)
+         {
+            if(row == null || row.name == null || (row.progressTotal > 0 && row.progressValue >= row.progressTotal)) continue;
+            result.push({name:String(row.name),id:0,categoryType:int(row.categoryType),categoryName:"",
+               tracked:true,progressValue:row.progressValue,progressTotal:row.progressTotal});
+         }
+         return result;
+      }
+
+      private function appalachiaCandidate(entry:Object, start:Point, mapWidth:Number, mapHeight:Number) : Object
+      {
+         var title:String = String(entry.name).toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/ +/g," ").replace(/^ +| +$/g,"");
+         var heading:String = String(entry.categoryName).toLowerCase();
+         var normalizedTitle:String = title;
+         title = title.replace(/^epic +/,"");
+         var regionMatch:Array = /\b(?:in|around|of) (?:the )?(ash heap|cranberry bog|forest|mire|savage divide|toxic valley|burning springs|skyline valley)\b/.exec(title);
+         var region:String = regionMatch == null ? "" : String(regionMatch[1]);
+         var fallback:String = "Open Challenges to expand this task and see its conditions or missing subgoals. Track any named quest in Pip-Boy > Data.";
+         var group:Array;
+         var stop:Array;
+         var candidates:Array = null;
+         var hint:String = "";
+         var groupName:String = "";
+         var bestStop:Array = null;
+         var pin:Point = null;
+         var distance:Number = Number.POSITIVE_INFINITY;
+         var pos:Point;
+         var normalized:Point;
+         var dx:Number;
+         var dy:Number;
+         var d:Number;
+         if(/head hunt|grunt hunt|bount(y|ies)/.test(title))
+         {
+            var isSkyline:Boolean = /trading post|skyline|brain/.test(title+" "+heading) ||
+               (entry.progressTotal == 19 && /at these locations/.test(title)) ||
+               (entry.progressTotal == 7 && /^kill bounties/.test(title));
+            if(/grunt hunt/.test(title) && !/head hunt/.test(title)) isSkyline = false;
+            candidates = isSkyline ? [["The Trading Post",2327,3634]] : [["Highway Town",395,1341]];
+            hint = isSkyline ?
+               "Talk to Marshal Canton at The Trading Post or use the bounty board. Follow the hunt's own marker." :
+               "Talk to The Ghoul at Highway Town or use the bounty board. Follow the hunt's own marker.";
+            if(/groups|bounties|locations/.test(title)) hint += " Expand the challenge for unfinished names.";
+         }
+         if(candidates == null && !/collect.*(caps|bottlecap)|mutated|mutation|spooky|holiday|festive|legendary|world pet|with a pet|while wearing/.test(title) &&
+            /(^| )(kill|destroy|cripple|collect|gather|photograph|take a|pick up|acquire|retrieve|scrap) /.test(title))
+         {
+            for each(group in this.appalachiaRoutes)
+            {
+               if(!this.appalachiaNameMatches(title,group[1])) continue;
+               candidates = group[2];
+               groupName = String(group[0]);
+               break;
+            }
+         }
+         if(this.appalachiaExpansion == null)
+         {
+            this.appalachiaExpansion = __EXPANSION__;
+            for each(group in this.appalachiaExpansion) group[0] = new RegExp(String(group[0]),"i");
+         }
+         if(candidates == null)
+         {
+            for each(group in this.appalachiaExpansion)
+            {
+               if(!RegExp(group[0]).test(title)) continue;
+               candidates = group[2];
+               hint = String(group[1]);
+               break;
+            }
+         }
+         if(this.appalachiaLandmarks == null) this.appalachiaLandmarks = __NAMED_PLACES__;
+         var landmark:Array = this.appalachiaLandmarks[normalizedTitle] as Array;
+         if(landmark == null) landmark = this.appalachiaLandmarks[title] as Array;
+         if(landmark != null && !/head hunt|grunt hunt|bount(y|ies)|mutated|mutation/.test(title) &&
+            (candidates == null || candidates.length == 0 || /\b(at|in|around|near) (the )?/.test(title) ||
+               /^(visit|discover|photograph|take a picture|look for|at) /.test(title)))
+         {
+            candidates = [landmark];
+            if(hint == "") hint = "Use the named location. Check the challenge title and its checklist for the exact task.";
+         }
+         if(region != "")
+         {
+            if(this.appalachiaRegionExamples == null) this.appalachiaRegionExamples = {"ash heap": ["Camden Park", 779, 2598, "Search the midway and rides for Scorched."], "cranberry bog": ["Abandoned Bog Town", 3334, 2706, "Check the town for Super Mutants."], "forest": ["Morgantown Airport", 1910, 1333, "Check the runway and hangars for Scorched."], "mire": ["Valley Galleria", 3439, 2138, "Check the shops and indoor food court for Scorched."], "savage divide": ["West Tek Research Center", 2675, 2478, "Check the building and forecourt for Super Mutants."], "toxic valley": ["Grafton Steel", 2180, 1114, "Check the mill and yard for Super Mutants."], "burning springs": ["Dino Peaks Mini Golf", 564, 1024, "Search near the mini-golf course for enemies."], "skyline valley": ["Dark Hollow Manor", 2227, 3562, "Check the manor grounds for Lost."]};
+            if(this.appalachiaQualifiedTargets == null) this.appalachiaQualifiedTargets = {"angler|mire": [["Gnarled Shallows", 3455, 1050, "Check the flooded bank and pools for Anglers."]], "deathclaw|burning springs": [["Dino Peaks Mini Golf", 564, 1024, "Search the course and its surroundings for Burning Springs Deathclaws."], ["The Rust Kingdom", 393, 2082, "Check outside the settlement for the Burning Springs variant."]], "radscorpion|burning springs": [["Tycoon Lake", 641, 2013, "Search around the lake for the Burning Springs variant."]], "radhog|burning springs": [["Ash Cave", 216, 1224, "Check the woods and paths outside the cave for Radhogs."], ["Honey Well Apiary", 414, 1419, "Check the paths around the apiary for outdoor spawns."]]};
+            if(/^(kill|destroy|cripple) an? (enemy|creature)( |$)/.test(title) ||
+               /^collect caps (around|in) /.test(title))
+            {
+               var regionalStop:Array = (this.appalachiaRegionExamples[region] as Array).concat();
+               if(/^collect caps /.test(title)) regionalStop[3] = "Loot enemies, containers or event rewards in this region and check the cap counter.";
+               candidates = [regionalStop];
+               groupName = "";
+               hint = "";
+            }
+            else if(/^(kill|destroy|cripple|collect|gather|harvest|photograph|take a picture|use photomode) /.test(title) && landmark == null)
+            {
+               candidates = null;
+               groupName = "";
+               for each(var term:String in ["angler","deathclaw","radscorpion","radhog"])
+               {
+                  if(title.indexOf(term) < 0 || this.appalachiaQualifiedTargets[term+"|"+region] == null) continue;
+                  candidates = this.appalachiaQualifiedTargets[term+"|"+region] as Array;
+                  break;
+               }
+               if(candidates == null) hint = "Stay in the required region. Check the exact target and conditions in the challenge title.";
+            }
+         }
+         if(/while mutated/.test(title))
+         {
+            candidates = null;
+            groupName = "";
+            hint = "Check your active mutations under Pip-Boy > Effects, then kill the target with the named requirements.";
+         }
+         if(candidates != null && mapWidth > 0 && mapHeight > 0 && isFinite(start.x) && isFinite(start.y))
+         {
+            for each(stop in candidates)
+            {
+               pos = new Point(Number(stop[1])*mapWidth,Number(stop[2])*mapHeight);
+               dx = pos.x-start.x;
+               dy = pos.y-start.y;
+               d = dx*dx+dy*dy;
+               if(d >= distance) continue;
+               normalized = this.Map_mc.mapToNormalizedSpace(pos);
+               if(!isFinite(normalized.x) || !isFinite(normalized.y) || normalized.x < 0 ||
+                  normalized.x > 1 || normalized.y < 0 || normalized.y > 1) continue;
+               bestStop = stop;
+               pin = normalized;
+               distance = d;
+            }
+         }
+         if(pin == null && region == "" && !/while mutated/.test(title) &&
+            /^(complete|join|finish) (an? )?(mutated |public )?(event|activity)|^kill.*mutated/.test(title))
+         {
+            var active:Object = this.appalachiaLiveEvent(title,start);
+            if(active != null) return {entry:entry,point:active.point,name:active.name,hint:active.hint,distance:active.distance};
+         }
+         var name:String = bestStop == null ? "Next step (no new map pin)" : String(bestStop[0]);
+         if(bestStop != null && bestStop.length >= 4 && bestStop[3] != "") hint = String(bestStop[3]);
+         if(groupName != "")
+         {
+            hint = this.appalachiaWaypointHint(groupName,name,"",String(entry.name));
+            if(groupName == "scorched")
+            {
+               hint = name == "Morgantown Airport" ?
+                  "Sweep the runway, tents and hangars. Use V.A.T.S. to confirm Scorched; Berry Mentats highlight living targets." :
+                  "Sweep the buildings and paths. Use V.A.T.S. to confirm Scorched; Berry Mentats highlight living targets.";
+            }
+            if(hint == "") hint = "Search near the waypoint. Check the challenge title for the required weapon, item or enemy variant.";
+         }
+         var sub:String = this.appalachiaSubgoal(entry.subGoals as Array);
+         if(sub != "") hint = "Next unchecked: "+sub+". " + (hint == "" ? fallback : hint);
+         return {entry:entry,point:pin,name:name,hint:hint == "" ? fallback : hint,distance:distance};
+      }
+
+      private function appalachiaSubgoal(goals:Array) : String
+      {
+         if(goals == null) return "";
+         for each(var goal:Object in goals)
+         {
+            if(goal == null || goal.text == null || Number(goal.currentValue) >= Number(goal.thresholdValue)) continue;
+            return String(goal.text).substr(0,98);
+         }
+         return "";
+      }
+
+      private function appalachiaLiveEvent(title:String,start:Point) : Object
+      {
+         if(this._MapDataObj == null || !(this._MapDataObj.MarkerData is Array)) return null;
+         var requireMutated:Boolean = /mutated/.test(title);
+         var anyEvent:Boolean = /^complete an? (mutated |public )?event( or activity)?$/.test(title) ||
+            /^complete an? activity$/.test(title) || /^kill (an? )?mutated (enem(y|ies)|creatures?)$/.test(title);
+         var point:Point;
+         var display:Point;
+         var distance:Number;
+         var best:Object = null;
+         for each(var event:Object in this._MapDataObj.MarkerData)
+         {
+            if(event == null || event.markerType == null ||
+               (event.markerType != "InWorldPublicEventMarker" && event.markerType != "InWorldMutatedPublicEventMarker")) continue;
+            if(requireMutated && event.markerType != "InWorldMutatedPublicEventMarker") continue;
+            var raw:Object = event.text != null ? event.text : event.displayName;
+            if(raw == null) continue;
+            var name:String = String(raw).replace(/[\r\n|]/g," ");
+            var key:String = name.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/ +/g," ").replace(/^ +| +$/g,"");
+            if(key == "" || (!anyEvent && (" "+title+" ").indexOf(" "+key+" ") < 0)) continue;
+            point = new Point(Number(event.x),Number(event.y));
+            if(!isFinite(point.x) || !isFinite(point.y) || point.x < 0 || point.x > 1 || point.y < 0 || point.y > 1) continue;
+            display = this.Map_mc.normalizedToMapSpace(point);
+            distance = (display.x-start.x)*(display.x-start.x)+(display.y-start.y)*(display.y-start.y);
+            if(best == null || distance < best.distance)
+               best = {point:point,name:name,hint:"Join this event from World Activity while it is active. Follow the event objectives.",distance:distance};
+         }
+         return best;
+      }
+
+      private function appalachiaRank(a:Object,b:Object) : Number
+      {
+         var delta:int = int(Boolean(b.entry.tracked))-int(Boolean(a.entry.tracked));
+         if(delta != 0) return delta;
+         delta = int(a.entry.categoryType > 1)-int(b.entry.categoryType > 1);
+         if(delta != 0) return delta;
+         delta = int(a.entry.categoryType)-int(b.entry.categoryType);
+         if(delta != 0) return delta;
+         if(a.distance < b.distance) return -1;
+         if(a.distance > b.distance) return 1;
+         return 0;
+      }
+
+      private function appalachiaChallengeWaypoint(manual:Boolean) : void
+      {
+         if(!this.appalachiaMapReady()) return;
+         if(!manual && (this.BGSCodeObj.isMarkerPlaced == null || this.BGSCodeObj.isMarkerPlaced())) return;
+         try
+         {
+            var rows:Array = this.appalachiaChallengeRows();
+            if(rows.length == 0)
+            {
+               if(manual) GlobalFunc.ShowHUDMessage("No unfinished challenges are available yet. Open Challenges once, return to the map and press K.");
+               return;
+            }
+            if(this.appalachiaRoutes == null) this.appalachiaRoutes = __ROUTES__;
+            var start:Point = this.Map_mc.normalizedToMapSpace(new Point(this._MapDataObj.StartX,this._MapDataObj.StartY));
+            var mapWidth:Number = this.Map_mc.TextureHolder_mc.width / 4096;
+            var mapHeight:Number = this.Map_mc.TextureHolder_mc.height / 4096;
+            var options:Array = [];
+            for each(var row:Object in rows)
+            {
+               if(!manual && (row.categoryType > 1 || !row.tracked)) continue;
+               var option:Object = this.appalachiaCandidate(row,start,mapWidth,mapHeight);
+               if(manual || option.point != null) options.push(option);
+            }
+            if(options.length == 0) return;
+            options.sort(this.appalachiaRank);
+            var position:int = 0;
+            if(manual && this.appalachiaLastChoice != "")
+            {
+               for(var i:int = 0; i < options.length; i++)
+               {
+                  if(this.appalachiaChoiceKey(options[i].entry) != this.appalachiaLastChoice) continue;
+                  position = (i+1) % options.length;
+                  break;
+               }
+            }
+            var choice:Object = options[position];
+            var canMark:Boolean = this.BGSCodeObj.canPlaceMarker == null || this.BGSCodeObj.canPlaceMarker();
+            if(choice.point != null && canMark)
+            {
+               this.BGSCodeObj.MoveMarker(null,choice.point.x,choice.point.y);
+               GlobalFunc.PlayMenuSound("UIMapWaypointPlace");
+            }
+            else if(choice.point != null)
+            {
+               choice.hint = "Marker unavailable. " + choice.hint;
+            }
+            this.appalachiaLastChoice = this.appalachiaChoiceKey(choice.entry);
+            this.appalachiaAutoPlaced = true;
+            this.appalachiaPublishWaypoint(choice.entry,choice.name,choice.hint);
+         }
+         catch(problem:Error)
+         {
+            if(manual) GlobalFunc.ShowHUDMessage("The challenge finder is unavailable. Reopen the map and try K again.");
+         }
+      }
+
+      private function appalachiaChoiceKey(entry:Object) : String
+      {
+         return entry.id != 0 ? String(entry.id) : String(entry.categoryType)+":"+String(entry.name);
+      }
+
+      private function appalachiaCameraMarker(kind:String) : Object
+      {
+         if(this._MapDataObj == null || !(this._MapDataObj.MarkerData is Array)) return null;
+         var best:Object = null;
+         var distance:Number = Number.POSITIVE_INFINITY;
+         var x:Number;
+         var y:Number;
+         var delta:Number;
+         var description:String;
+         var label:String;
+         for each(var marker:Object in this._MapDataObj.MarkerData)
+         {
+            if(marker == null || marker.markerType != "ActiveQuest" || marker.isOffMap) continue;
+            description = (String(marker.text)+" "+String(marker.subHeader)+" "+String(marker.bodyText))
+               .toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/ +/g," ");
+            if(kind == "tourist")
+            {
+               if(!/investigate (the )?suspicious person|investigate (the )?tourist|suspicious person s location|ansel abrahms|anne litzinger/.test(description)) continue;
+            }
+            else if(kind == "repair")
+            {
+               if(!/craft (a|the) (prosnap deluxe )?camera|repair (the|your) (tourist s |broken |prosnap deluxe )?camera/.test(description)) continue;
+            }
+            else
+            {
+               if(!/photograph|take (a )?(picture|photo)/.test(description) ||
+                  !/pumpkin house|red rocket (mega stop|sign)|freddy fear|dolly sods|berkeley springs castle|harpers ferry armory|valley galleria/.test(description)) continue;
+            }
+            x = Number(marker.x);
+            y = Number(marker.y);
+            if(!isFinite(x) || !isFinite(y) || x < 0 || x > 1 || y < 0 || y > 1) continue;
+            delta = (x-this._MapDataObj.StartX)*(x-this._MapDataObj.StartX) +
+               (y-this._MapDataObj.StartY)*(y-this._MapDataObj.StartY);
+            if(best != null && delta >= distance) continue;
+            distance = delta;
+            label = String(marker.bodyText == null || String(marker.bodyText) == "" ? marker.text : marker.bodyText)
+               .replace(/[\\r\\n|]/g," ").substr(0,95);
+            best = {point:new Point(x,y),label:label};
+         }
+         return best;
+      }
+
+      private function appalachiaMarkCamera(point:Point) : void
+      {
+         if(point == null || !isFinite(point.x) || !isFinite(point.y) ||
+            point.x < 0 || point.x > 1 || point.y < 0 || point.y > 1) return;
+         if(this.BGSCodeObj.canPlaceMarker != null && !this.BGSCodeObj.canPlaceMarker()) return;
+         this.BGSCodeObj.MoveMarker(null,point.x,point.y);
+      }
+
+      private function appalachiaCameraGuide() : void
+      {
+         var tourist:Object = this.appalachiaCameraMarker("tourist");
+         var photos:Object = this.appalachiaCameraMarker("photo");
+         var step:int = Math.max(0,this.appalachiaCameraStep) % 3;
+         if(this.appalachiaCameraStep < 0 && tourist == null)
+         {
+            if(photos != null) step = 2;
+            else if(this.appalachiaCameraMarker("repair") != null) step = 1;
+         }
+         this.appalachiaCameraStep = (step+1) % 3;
+         this.appalachiaAutoPlaced = true;
+         var item:Object = {name:"Get the ProSnap Deluxe Camera",id:0,categoryType:-1,
+            progressValue:step,progressTotal:3};
+         if(step == 0)
+         {
+            if(tourist != null)
+            {
+               this.appalachiaMarkCamera(tourist.point);
+               this.appalachiaPublishWaypoint(item,"1. Find the tourist",
+                  "Follow the marked tourist objective. Loot the Broken ProSnap, note and holotape. For repair tools, press Shift+K again.");
+            }
+            else
+            {
+               this.appalachiaPublishWaypoint(item,"1. Find the tourist",
+                  "CAMP > My Personal Terminal > Automated Alerts > Suspicious Person. Download coordinates. Track the objective in Pip-Boy > Data > Misc.");
+            }
+         }
+         else if(step == 1)
+         {
+            var pt:Point = this.Map_mc.mapToNormalizedSpace(new Point(2056*this.Map_mc.TextureHolder_mc.width/4096,2401*this.Map_mc.TextureHolder_mc.height/4096));
+            this.appalachiaMarkCamera(pt);
+            this.appalachiaPublishWaypoint(item,"2. Repair the camera",
+               "Loot the Broken ProSnap first. Craft the camera and Camera Film at a Tinker's Workbench, in Whitespring Mall's Artisans' Corner or your CAMP.");
+         }
+         else
+         {
+            if(photos != null) this.appalachiaMarkCamera(photos.point);
+            this.appalachiaPublishWaypoint(item,photos == null ? "3. Take a picture" : photos.label,
+               "Equip the ProSnap and its film. Aim, wait for the required target's name in the viewfinder, then shoot. Track Bucket List to see its photo locations.");
+         }
+      }

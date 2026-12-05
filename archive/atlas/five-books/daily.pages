@@ -1,0 +1,145 @@
+[index_daily|Dailies and Weeklies|gold|Read the task in the live Challenges menu]
+@02 Mutated kills|03 Mutated events|04 Super Mutants|05 Mirelurks|06 Mirelurk eggs
+@07 Scorched|08 Ghouls, Lost and miners|09 Factions and hounds|10 Robots|11 Cryptids / Quests 16 for giants
+@12 Insects and wildlife|13 Regional kills and photos|14 Harvest and plant|15 Cook, consume and fish|16 Collect named items
+@17 Scrap materials|18 Craft, mod and repair|19 C.A.M.P. and workshops|20 Activities and unusual tasks
+@Kill, cripple, photo, costume and weapon variants use the same creature pages. Use the exact target and condition in your challenge.
+[reuse:mutated_kills|Mutated kills]
+[reuse:mutated_events|Mutated public events]
+[clear:super_mutants|Super Mutants]
+[clear:mirelurks|Mirelurks]
+[reuse:daily_eggs|Mirelurk eggs]
+[reuse:scorched|Scorched and scorchbeasts]
+[reuse:ghouls_lost|Ghouls, Lost and mole miners]
+[reuse:factions|Factions and mutant hounds]
+[reuse:robots|Robots and turrets]
+
+[reuse:cryptids|Cryptids]
+
+[daily_wild|Insects and wildlife|lime|One nearby lead for each small creature family]
+@Look for bugs around the structure or inside the named cave. Use the wildlife and wetland maps in Quests for more options.
+Ants / fireflies|The Giant Teapot during Tea Time for ants / lighthouse event for fireflies|The Giant Teapot
+Bloodbugs / bloatflies|Campfire Tales can spawn insects / page 20 shows how to join|Camp Adams
+Ticks|Moonshiner's Shack or Gilman Lumber Mill|Moonshiner's Shack
+Cave crickets|Tanagra Town, up the tree and inside the cave|Tanagra Town
+Stingwings|The Freak Show / also check Bleeding Kate's Grindhouse|The Freak Show
+Radscorpions|Kiddie Corner Cabins / spawns can rotate|Kiddie Corner Cabins
+Honey Beasts|Freddy Fear's / cave to the north|Freddy Fear's House of Scares
+Brahmin / opossums|Flatwoods / search the road and town|Flatwoods
+Radstags|Colonel Kelly Monument / herds nearby|Colonel Kelly Monument
+Canines|Aaronholt Homestead / dogs or mongrels nearby|Aaronholt Homestead
+Chicken / thrasher|Chicken at Foundation / thrasher at Naked Creek|Foundation
+Mole rats|Gauley Mine / also check Green Country Lodge|Gauley Mine
+Anglers / gulpers|Gnarled Shallows for anglers / nearby Gulper Lagoon for gulpers|Gnarled Shallows
+Radtoads|Grafton Station / search the nearby water and town|Grafton Station
+Hermit crab / fog crawler|Road near Abbie's Bunker for crabs / Pylon V-13 for fog crawlers|Abbie's Bunker
+
+[daily_regions|Regional kills and photos|orange|Match the region, named variant or photo landmark]
+@Region kill tasks count in the named region. For a photo task, use the camera or Photomode specified in its wording.
+Forest|Morgantown Airport for Scorched|Morgantown Airport
+Toxic Valley|Grafton Steel for Super Mutants|Grafton Steel
+Ash Heap|Welch for mole miners|Welch
+Savage Divide|West Tek for Super Mutants|West Tek Research Center
+The Mire|Gulper Lagoon for gulpers|Gulper Lagoon
+Cranberry Bog|Flooded Trainyard for Snallygasters|Flooded Trainyard
+Skyline Valley|Dark Hollow Manor for Lost|Dark Hollow Manor
+Ohio / Burning Springs|Rust Raiders at Rust Kingdom / check the surrounding camp|The Rust Kingdom
+Corrosive Stingwings|Abraxodyne power substation|Abraxodyne Chemical Power Substation
+Burning or Rusted Deathclaw|Dino Peaks Mini Golf / rotating encounters|Dino Peaks Mini Golf
+Radhogs|Ash Cave / look southwest near the windmill|Ash Cave
+Burning Radscorpions|Tycoon Lake or Jackson Junkyard / check active events|Tycoon Lake
+Photo nearby|Starlight Drive-in or Super Duper Mart in Ohio|Starlight Drive-in
+Photo landmarks|Nuka-World, Camden Park or Pumpkin House as named|Nuka-World On Tour
+
+[daily_harvest|Harvest and plant|lime|Crops, fungi, flowers and seasonal plants]
+@Harvest in the world. For planting, take the crop and fertilizer to your C.A.M.P. or workshop. Use Free Cam if the challenge asks.
+Corn|Silva Homestead / fields|Silva Homestead
+Razorgrain|Billings Homestead / field beside the house|Billings Homestead
+Tatos|Billings Homestead also has tatos / inspect the farm plots|Billings Homestead
+Wild plants / Firecracker Berries|Solomon's Pond / plants around the area|Solomon's Pond
+Firecaps|Look along the railroad between Gauley Mine and Morgantown|Gauley Mine
+Brain fungus / glowing fungus|The Burrows tunnels / search the walls and damp ground|The Burrows North
+Pumpkins|Pumpkin House / check the porch and surrounding gardens|Pumpkin House
+Prickeye|Look around Highway Town in Burning Springs|Highway Town
+Flowers for The Big Bloom|Susan's Cabin / seasonal event and event area|Susan's Cabin
+
+[daily_food|Cook, consume and fish|mint|Use the exact action and ingredient named in the challenge]
+@Cook at a cooking station. Eat or drink from Aid. Sell-to-vendor tasks need a vendor trade. Teammate, intoxication and outfit rules still apply.
+@Fish Bits come from fish at a cooking station. Drink alcohol first if the challenge says intoxicated. Fish in rain when requested.
+Fisherman's Rest|Casting Off unlocks fishing / daily fishing quest and common bait|Fisherman's Rest
+Forest fishing|Use the river at Ohio River Adventures|Ohio River Adventures
+Toxic Valley fishing|River north of Grafton Station|Grafton Station
+Ash Heap fishing|Lake Reynolds shoreline|Lake Reynolds
+Savage Divide fishing|Spruce Knob Lake|Spruce Knob Lake
+Cranberry Bog fishing|Canal west of Watoga Station or Quarry X3|Watoga Station
+Skyline Valley fishing|Three Ponds or the lake at Rapidan Camp|Three Ponds
+Burning Springs fishing|Water below the highway at Highway Town|Highway Town
+Nuka-Cola|Bubbles at Whitespring sells assorted flavors|The Whitespring Resort
+Tea|Mosstown / check the shack toward the fissure site|Mosstown
+Pre-war food / dog food|Check kitchens and food containers / use food from Aid|Sutton
+Cook meat|Use the named creature pages for Yao Guai, Mirelurks, mole rats or anglers|Dolly Sods Wilderness
+Sell cooked meals|Any NPC vendor / use the exact cooked dish|Charleston Station
+
+[daily_collect|Collect named items|gold|Look for the specific junk, food or aid item]
+@Personal loot and world pickups work differently. If an item is already gone, use an alternate pin. The searchable index has item-specific guides.
+Burnt Books|Summersville / book-filled house at the north end|Summersville
+Board games|Whitespring's upstairs rec room / alternate at Dark Hollow Manor|The Whitespring Resort
+Soap and toilet paper|Whitespring Exterior / red brick service building behind the main resort|The Whitespring Service Entrance
+Teddy bears / toys|Camden Park / check the Dross Toss booth|Camden Park
+Pre-War Money|Collision Course reward crate at Morgantown Airport|Morgantown Airport
+Deathclaw eggs|Abandoned Waste Dump / check the cave nests|Abandoned Waste Dump
+Mothman eggs|Point Pleasant / check the cultist altars|Point Pleasant
+Teapots|Palace of the Winding Path / search rooms and tables|Palace of the Winding Path
+Aid / blood packs|AVR Medical Center / medical containers and shelves|AVR Medical Center
+Microscopes and scanners|Arktos Pharma / laboratory areas|Arktos Pharma
+Garden gnomes|Huntersville / check gardens and yards|Huntersville
+Cigarettes, lighters and cigars|AMS Corporate HQ offices / also try Eastern Regional Penitentiary|AMS Corporate Headquarters
+Fuel tanks or gas canisters|West Tek / check industrial rooms and equipment|West Tek Research Center
+Caps, scrip and bullion|Caps from looting or vendors / scrip exchange / gold press at Foundation|Foundation
+
+[daily_scrap|Scrap by material|orange|Bring junk to any workbench and inspect its components]
+@Use Tag for Search on needed components. If a challenge asks for a named object, scrap that object, not a bulk material.
+Steel / wood|Weapons at West Tek / fallen timber at Sylvie & Sons|West Tek Research Center
+Wood|Sylvie & Sons / collect around the stacked logs|Sylvie & Sons Logging Camp
+Lead|Charleston Fire Department gym / weights|Charleston Fire Department
+Plastic / rubber|Watoga High School / plastic trays and gym items|Watoga High School
+Screws / springs / gears|Sugar Grove / fans, clipboards and office electronics|Sugar Grove
+Circuitry / copper / crystal|RobCo / check electronics, circuit boards and scanners|RobCo Research Center
+Aluminum / fiberglass|Ski poles and junk at Pleasant Valley Ski Resort|Pleasant Valley Ski Resort
+Acid / antiseptic|Snallygasters at Toxic Larry's / scrap creature junk|Toxic Larry's Meat 'n Go
+Ballistic fiber|Camp Venture / military ammo bags and military-grade duct tape|Camp Venture
+Black titanium|Welch / scrap Mole Miner Suit Scrap|Welch
+Concrete|New River Gorge Bridge West / look for cement bags|New River Gorge Bridge - West
+Oil / adhesive / ceramic|Raider camp junk / look for oil containers, glue and dishes|Pleasant Valley Cabins
+Bone / leather|Loot creature parts and hides / scrap eligible junk|Deathclaw Island
+Cloth / cork / glass|Burnt books for cloth / eligible balls for cork / bottles for glass|Summersville
+Ultracite ore|Glassed Cavern / check ultracite deposits|Glassed Cavern
+Fiber optics and crystal|Arktos Pharma / microscopes and scanner junk|Arktos Pharma
+
+[daily_craft|Craft, modify and repair|blue|Select the bench to match the challenge verb]
+@Tinker's Workbench / ballistic or energy ammo, throwable weapons, bulk aluminum, steel or wood, and some challenge items.
+@Chemistry Station / chems. Cooking or Brewing Station / meals or drinks. Fermenter / age alcohol when the recipe calls for it.
+@Weapon, Armor or Power Armor Station / craft, scrap, modify, or repair the requested gear type. Use an owned plan.
+Watoga Shopping Plaza|Vendor and benches nearby|Watoga Shopping Plaza
+Whitespring Mall|Artisan's Corner / benches, vendors and stash|The Whitespring Resort
+Nuka-World on Tour|Benches near the service area and vendors|Nuka-World On Tour
+
+[daily_build|C.A.M.P., shelter and workshops|lime|Choose the environment named by the challenge]
+@Build in your C.A.M.P. or a claimed workshop. If it says Shelter, enter a shelter first. Toggle Free Cam if requested.
+@Use the named build category. Place foundations, walls, roofs, furniture, lights, generators, crafting objects, defenses or crop as required.
+@Hold-two-workshops needs two claimed at once. In Adventure, public workshops can allow PvP.
+Charleston Landfill|Workshop / check the claim objective|Charleston Landfill
+Tyler County Dirt Track|Workshop / check the claim objective|Tyler County Dirt Track
+Gorge Junkyard|Workshop / check the claim objective|Gorge Junkyard
+Hemlock Holes Maintenance|Workshop with acid deposits|Hemlock Holes Maintenance
+
+[daily_modes|Activities and unusual tasks|violet|Track the exact condition before you start]
+@Daily Op and event tasks / use World Activity. If asked, join the named team type, fill all four slots or wear the costume before completion.
+@Infestations and Uninvited Guests rotate. Fight the named Phantom or boss in the exact mode requested. Grunt and Head Hunts start in Highway Town.
+@Gold Star follows your daily completions. Repeatable SCORE uses the rank-specific XP or Event task currently shown. Apply a reroll only if you choose.
+@For limb and critical tasks, use V.A.T.S. and the required body part or weapon. For camera, pet, travel and trade tasks, use the specified item, location or teammate.
+Everyday daily quest|Fisherman's Rest for fishing or Foundation for Ward|Fisherman's Rest
+Grunt Hunt / Head Hunt|Use the bounty contacts at Highway Town|Highway Town
+Daily Op and Expedition|Pick the active listing on the live map / Whitespring Refuge for expedition progression|The Whitespring Resort
+Hack / pick a lock|Explore a named facility or quest location with terminals and locked containers|Sugar Grove
+Event conditions|Public event, activity or mutated event must match the wording|Foundation Outpost

@@ -1,0 +1,113 @@
+[index_events|Events|orange|Use World Activity to join the active listing]
+@02 Join, start and team rules|03 Mutated public events|04 XP and legendary loot|05 Forest
+@06 Toxic Valley|07 Ash Heap|08 Savage Divide|09 The Mire|10 Cranberry Bog
+@11 Skyline Valley|12 Burning Springs|13 Nuke bosses|14 Gleaming Depths raid|15 Seasonal events
+@16 Infestations and guests|17 Expeditions and Daily Ops|18 Small activities|19 Insect events and targets|20 Bosses and rare enemies
+@Map pins are venues. The live map tells you what is running. Public events, activities and mutated public events are different task labels.
+[event_join|Join, start and team rules|orange|Read the live listing before jumping in]
+@Open the normal map and find World Activity. Choose the active Public Event, Activity or Daily Op that matches your challenge.
+@A green DNA icon marks a Mutated Public Event. A normal event at the same place does not count as mutated.
+@Join a team first if the task says on a team. Keep the required costume or pet active until completion. Check the objective before pressing Start.
+@At a high-level event, let the group arrive and read the objectives. Shared XP, loot and task credit have different rules.
+[reuse:mutated_events|Mutated public events]
+[reuse:event_xp|XP and legendary loot]
+
+[event_forest|Public events - Forest|lime|Good starter events and seasonal sites]
+Feed the People|Mama Dolce's / defend the factory and keep it running|Mama Dolce's Food Processing
+Campfire Tales|Camp Adams / collect kindling and stay with the fire|Camp Adams
+Tea Time|Giant Teapot / defend three pipes from bugs|The Giant Teapot
+Project Paradise|Arktos Pharma / fill feeding troughs and defend the selected animals|Arktos Pharma
+Path to Enlightenment|Landview Lighthouse / collect bioluminescent fluid|Landview Lighthouse
+Distinguished Guests|Bolton Greens / set tables and help the waitstaff|Bolton Greens
+Free Range|Big Fred's, Southern Belle Motel or Groves Family Cabin / escort the brahmin|Groves Family Cabin
+Mothman Equinox|Point Pleasant / seasonal ritual and cultists|Point Pleasant
+Fasnacht Day|Helvetia / seasonal parade|Helvetia
+
+[event_toxic|Public events - Toxic Valley|lime|Easy access to robots and Mirelurks]
+Swarm of Suitors|Pioneer Scout Camp / defend against Mirelurk waves|Pioneer Scout Camp
+Grafton Day|Grafton / kill the Grafton Monster when the activity appears|Grafton
+Protest March|Grafton / local activity when listed|Grafton
+Patrol Duty|Eastern Regional Penitentiary / escort the robot when active|Eastern Regional Penitentiary
+Manhunt|Grafton Dam / local activity when listed|Grafton Dam
+
+[event_ash|Public events - Ash Heap|orange|Nuka-World and mine events]
+Most Wanted / Spin the Wheel|Nuka-World on Tour / separate live listings|Nuka-World On Tour
+Tunnel of Love|Nuka-World on Tour / work through the tunnel objectives|Abandoned Mine Shaft 2
+Lode Baring|Abandoned Mine Shaft Elaine or Mine Site Kittery / wait for event listing|Abandoned Mine Shaft Elaine
+Breach and Clear|Ash Heap / mining machine activity, location can vary|Hornwright Testing Site #03
+Encryptid|Pylon Ambush Site / three conduits expose the Imposter Sheepsquatch|Pylon Ambush Site
+Seismic Activity|Nuka-Launcher at Nuka-World / see Nuke Bosses for trigger|Nuka-World On Tour
+
+[event_divide|Public events - Savage Divide|gold|XP, legendaries and robot fights]
+Eviction Notice|Foundation Outpost / protect and repair the rad scrubber|Foundation Outpost
+Radiation Rumble|Emmett Mountain Disposal Site / protect scavengers and collect ore|Emmett Mountain Disposal Site
+Uranium Fever|Blackwater Mine / repair and defend extractors|Blackwater Mine
+Test Your Metal|Metal Dome / protect the Brotherhood fighters|Metal Dome
+One Violent Night|Sons of Dane / make noise and draw the Nightstalker|Sons of Dane Compound
+Guided Meditation|Palace of the Winding Path / defend the speakers|Palace of the Winding Path
+Safe and Sound|Middle Mountain Pitstop / power the repeller and fight the Blue Devil|Middle Mountain Pitstop
+
+[event_mire|Public events - The Mire|mint|Gulpers, swamp fights and rolling activities]
+Moonshine Jamboree|Sunday Brothers' Cabin / defend stills and add venom|Sunday Brothers' Cabin
+Heart of the Swamp|Mire spawn varies / choose the live map marker|Dyer Chemical
+Always Vigilant|Radio relay activity / use the actual active location|Relay Tower DP-B5-21
+Free Range|Southern Belle Motel variant / follow the brahmin when listed here|Southern Belle Motel
+Irrational Fear|Mire activity / escort the honey-collecting robot|Freddy Fear's House of Scares
+
+[event_bog|Public events - Cranberry Bog|red|Scorched waves, the Queen and Watoga activities]
+Line in the Sand|Fort Defiance / defend the sonic generator|Fort Defiance
+Beasts of Burden|Sacramental Glade / plant explosives, move cargo and face the Ogua|Sacramental Glade
+Scorched Earth|Fissure Site Prime / nuke-triggered Scorchbeast Queen|Fissure Site Prime
+Enclave events|Watoga, Berkeley Springs or Bog Town variants / follow the live marker|Abandoned Bog Town
+Surface to Air|Defend the surface missile battery named by the active listing|Forward Station Delta
+
+[event_skyline|Public events - Skyline Valley|violet|The substation and the storm arena]
+Dangerous Pastimes|Thunder Mountain Substation TM-03 / collect parts, charge the harvester and defeat the boss|Thunder Mountain Substation TM-03
+Neurological Warfare|Hawksbill Weather Station / triggered by a nuke in Skyline Valley|Hawksbill Weather Station
+
+[event_ohio|Public events - Burning Springs|orange|Ohio events and bounties]
+Gearin' Up|Jackson Junkyard / follow the live event objectives|Jackson Junkyard
+Sinkhole Solutions|Tycoon Lake / radscorpions and sinkholes|Tycoon Lake
+Bounty Hunting|Highway Town / the Ghoul starts the bounty route|Highway Town
+Head Hunt|Target location rotates / read the poster and follow the marker|Highway Town
+
+[event_nukes|Nuke bosses|red|Trigger and fight locations are listed separately where needed]
+@Finish the Enclave silo questline. Bring a Nuclear Keycard and check the current silo code. Use the live event listing once it starts.
+Scorched Earth|Aim at Fissure Site Prime / fight the Queen nearby|Fissure Site Prime
+A Colossal Problem|Aim at Monongah Mine / fight Earle inside the mine|Monongah Mine
+Seismic Activity trigger|Aim at Abandoned Mine Shaft 2|Abandoned Mine Shaft 2
+Seismic Activity arena|Fight the Ultracite Titan at the Nuka-Launcher coaster|Nuka-World On Tour
+Neurological Warfare|Nuke the Skyline Valley region / fight the Storm Goliaths at Hawksbill|Hawksbill Weather Station
+
+[event_raid|Gleaming Depths raid|red|Group endgame and Vulcan rewards]
+@Prepare a team and gear for the raid. Later stages have their own reward pools. Use the active Raid team or group before entering.
+Gleaming Depths|EN06 Guardian / Ultragenetic Drill / Enclave Squad / Horde chamber / Ultracite Terror|Gleaming Depths
+Vulcan Power Armor|Earn pieces and plans from raid clears|Gleaming Depths
+
+[event_season|Seasonal public events|violet|Join only during their scheduled rotation]
+@Check the live listing and exact variant. Festive and Spooky Scorched only appear during their rotations. Daily book 7 has spawn routes.
+@Treasure Hunters, alien photos, Equinox cultists and Big Bloom creatures have their own schedule or event requirements.
+Fasnacht Day|Helvetia / prepare robots and escort the parade|Helvetia
+Grahm's Meat Cook|Near Vault 76 / Primal Cuts spawns across Appalachia|Vault 76
+The Mothman Equinox|Point Pleasant / defend the pyres and perform the ritual|Point Pleasant
+The Big Bloom|Susan's Cabin / flowers, insects and Overgrown during the event|Susan's Cabin
+Invaders from Beyond|Rotating venues / join the active alien event marker|Dyer Chemical
+Mischief Night|Seasonal event / use the active listing for the current venue|Rapidan Camp
+
+[event_infest|Infestations and Uninvited Guests|violet|Use the live normal map for rotating encounters]
+@Infestations replace the usual enemies at a location. Find the live affected area, locate the encounter, clear it and finish the boss.
+@The Infestation marker gives a general area. A fixed fast-travel pin cannot identify the current enemy nest.
+@Uninvited Guests can appear after some public events. The right variant only counts for tasks that name it. Infestations have their own variant and team tasks.
+
+[reuse:ops|Expeditions and Daily Ops]
+
+[event_activities|Small activities and easy completions|gold|Use World Activity and match the challenge wording]
+Collision Course|Morgantown Airport / fight waves and loot the supply crate|Morgantown Airport
+Fertile Soil|Vault-Tec Agricultural Research Center / respond to the local activity|Vault-Tec Agricultural Research Center
+Grafton Day|Grafton / look for the local monster activity|Grafton
+Bounty Hunting|Highway Town / start Grunt or Head Hunts|Highway Town
+Workshop defense|Claim a workshop first / complete the shown defense objective|Charleston Landfill
+Powering Up|Use the active power plant activity and follow its objectives|Poseidon Energy Plant WV-06
+
+[reuse:bugs|Insect events and targets]
+[reuse:bosses|Bosses and rare enemies]

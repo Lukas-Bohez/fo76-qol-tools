@@ -1,0 +1,302 @@
+[index|Start here|gold|Pick a page with PgUp or PgDn]
+@01  Start here|02  Mirelurks|03  Super Mutants|04  Mirelurk eggs
+@05  Scorched & scorchbeasts|06  Ghouls, Lost & mole miners|07  Raiders, cultists & hounds|08  Robots
+@09  Large mutated creatures|10  Cryptids|11  Swamp & shoreline|12  Insects & arachnids
+@13  Small wildlife|14  Large wildlife|15  Burning Springs|16  Weapons & plans
+@17  Armor & progression|18  Ammo & materials|19  XP, caps & loot|20  Bosses & rare enemies
+West Tek Research Center|Solo route / mutants, XP and steel
+The Crater|Heavy gun goal / Gauss Minigun plan
+Sacramental Glade|Event weapon / Holy Fire
+Vault 79|Armor goal / Secret Service plans
+Highland Marsh|Egg run / check shoreline nests
+
+[existing|Mirelurks]
+[existing|Super Mutants]
+
+[eggs|Mirelurk eggs|mint|Egg nests and a pickup route]
+@Numbers are reported eggs in each area. Some hatch and count as Mirelurk kills.
+@Start at Highland Marsh or Mire's Eye. Public-world nests may already be looted.
+Highland Marsh|18 eggs reported / check the marsh
+Hemlock Springs Dump|14 eggs reported
+Ohio River Adventures|13 along the riverbank / head south
+Kanawha County Cemetery|Check the riverbank south of here
+Mire's Eye|11 eggs reported / explore the cave
+Abandoned Convoy|3 eggs reported
+Grafton Dam|3 eggs reported / inside the dam
+Summersville|Pickup reset route / house full of burnt books
+
+[scorched|Scorched & scorchbeasts|red|Scorched packs, officers and fissures]
+@Festive and Spooky Scorched require their seasonal event. Beeping officers can carry silo code pieces.
+Morgantown Airport|Scorched / officer route
+Camden Park|Scorched / officer route
+Helvetia|Scorched in town / officer route
+Bolton Greens|Scorched / officer route
+Wavy Willard's Water Park|Scorched / officer route
+Summersville Dam|Scorched / seasonal farm
+Valley Galleria|Scorched / officer route
+Fort Defiance|Scorched waves during Line in the Sand
+Glassed Cavern|Scorched and scorchbeast
+Fissure Site Prime|Scorchbeasts / Queen during Scorched Earth
+Drop Site V9|Fast travel for Scorched Earth when active
+
+[ghouls_lost|Ghouls, Lost & mole miners|amber|Undead, Skyline Valley and Ash Heap]
+@Public events only spawn their waves while active. Glowing One spawns can vary.
+The Whitespring Golf Club|Feral Ghouls in the clubhouse
+The Burrows North|Feral Ghouls / north tunnel entrance
+Charleston Capitol Building|Feral Ghouls in the city buildings
+Solomon's Pond|Glowing One spawn / Behemoth nearby
+Emmett Mountain Disposal Site|Glowing Ghouls during Radiation Rumble
+Dark Hollow Manor|Lost / manor grounds
+Shining Creek Cavern|Lost in Skyline Valley
+Vault 63|Lost through the Skyline Valley questline
+Blackwater Mine|Mole Miners / Uranium Fever when active
+Welch|Mole Miners in town
+Mount Blair Trainyard|Mole Miners in the yard
+Monongah|Mole Miners in town
+The Burning Mine|Mole Miners inside
+Garrahan Estate|Glowing One spawn
+Vault 94|Glowing One and other enemies can vary
+
+[factions|Raiders, cultists & hounds|amber|Human factions, mutant pets and hostiles]
+@Ohio targets are on Burning Springs. Rust Raiders and the Crater faction are separate.
+The Kill Box|Blood Eagles
+Dagger's Den|Blood Eagles
+Rollins Labor Camp|Blood Eagles
+High Knob Lookout|Blood Eagles
+Point Pleasant|Cultists / Mothman Equinox when scheduled
+Clancy Manor|Cultists
+Lucky Hole Mine|Cultists underground
+Kanawha County Cemetery|Cultists
+Pleasant Valley Ski Resort|Hostile Scorched / past raider hub
+The Crosshair|Raider camp / occupants can vary
+Hunter's Ridge|Hostile raiders
+WV Lumber Co.|Free Radicals / hostility depends on quest choice
+The General's Steakhouse|Super Mutants and Mutant Hounds
+Huntersville|Super Mutants and Mutant Hounds
+Crevasse Dam|Mutant Hounds
+The Deep|Communists / quest/interior
+Fort Atlas|Brotherhood quest hub / hostiles depend on the quest
+
+[robots|Robots|blue|Factories, military robots and defenses]
+@Watoga robots can turn friendly after Mayor for a Day. Use another location if you need hostile targets.
+RobCo Research Center|Robobrain, Sentry Bot and Eyebot
+AMS Corporate Headquarters|Assaultron and Eyebot
+Watoga Station|Assaultron and Eyebot nearby
+98 NAR Regional|Sentry Bot and Eyebot
+Camp McClintock|Mr. Gutsy / military robot base
+The General's Steakhouse|Mr. Gutsy can spawn nearby
+Mama Dolce's Food Processing|Liberators / Fujiniya facility below
+Charleston Trainyard|Liberators
+Vault-Tec Agricultural Research Center|Mr. Farmhands and automated defenses
+Survey Camp Alpha|Assaultron
+Metal Dome|Rust Eagles' robots in Test Your Metal
+Pylon Ambush Site|Imposter Sheepsquatch and robots / Encryptid
+The Whitespring Resort|Protectrons, Mr. Handys and Sentry Bots / usually friendly
+Sugar Grove|Protectrons and facility defenses
+
+[giants|Large mutated creatures|red|Deathclaws, bears, sloths and behemoths]
+@Creature locations give a search area. For short runs use Deathclaw Island and Solomon's Pond.
+Deathclaw Island|Deathclaw
+Abandoned Waste Dump|Deathclaws in the cave
+Hopewell Cave|Deathclaw
+Thunder Mountain Substation TM-02|Deathclaw / ants also nearby
+Survey Camp Alpha|Alpha Deathclaw
+Dolly Sods Wilderness|Yao Guai near the entrance
+Mountainside Bed & Breakfast|Yao Guai by the rail tracks
+Monongah Overlook|Yao Guai
+Charleston Trainyard|Grafton Monster
+Grafton|Grafton Monster during Grafton Day
+Hemlock Holes|Grafton Monster and Snallygasters
+Treetops|Mega Sloth can spawn
+Sparse Sundew Grove|Mega Sloth or other large creatures
+Overgrown Sundew Grove|Large creature and cryptid encounter
+Solomon's Pond|Super Mutant Behemoth in the pond
+
+[cryptids|Cryptids|violet|Regular leads and event-only encounters]
+@Random encounters can be different between visits. Event triggers are marked in each label.
+Wendigo Cave|Wendigo deep inside
+Freddy Fear's House of Scares|Wendigo nearby / Honey Beasts in cave north
+Transmission Station 1AT-U03|Mothman or Wendigo in Enclave Research Facility
+Toxic Larry's Meat 'n Go|Snallygasters / useful acid farm
+Flooded Trainyard|Snallygasters
+Middle Mountain Pitstop|Blue Devil during Safe and Sound
+Old Crimora Mines|Ogua in the area
+Tycoon Lake|Bleached Ogua
+Sacramental Glade|Ogua during Beasts of Burden
+South River Bridge|Sheepsquatch encounter can spawn
+The Freak Show|Sheepsquatch can spawn
+Arktos Pharma|Sheepsquatch can be a Project Paradise boss
+Camp Adams|Flatwoods Monster can crash Campfire Tales
+Monongah Mine|Earle Williams and Wendigo Spawn / A Colossal Problem
+
+[wetlands|Swamp & shoreline|mint|Anglers, gulpers, fog crawlers, crabs and toads]
+@Mirelurk basics are on page 2. Mirelurk Kings and Queens are marked here.
+Gnarled Shallows|Anglers
+Pylon V-13|Fog Crawler
+Dabney Homestead|Fog Crawler
+Carleton Mine|Fog Crawler and frogs in the mine
+Gulper Lagoon|Gulpers
+Crevasse Dam|Gulpers
+Sunday Brothers' Cabin|Acidic Gulpers during Moonshine Jamboree
+Abbie's Bunker|Hermit Crab on road nearby
+Big B's Rest Stop|Hermit Crab nearby on the highway
+Grafton Station|Radtoads near Grafton
+Lake Reynolds|Mirelurk King
+Spruce Knob Lake|Mirelurk King and Queen
+Mac's Farm|Mirelurk Queen
+Highland Marsh|Mirelurk Queen and eggs
+Sunrise Field|Mirelurk Queen and regular Mirelurks
+
+[bugs|Insects & arachnids|lime|Challenge targets and acid-dropping bugs]
+@Check the basement, tunnels or surrounding grounds. Campfire Tales creature waves vary.
+Tanagra Town|Cave Crickets in the cave up the tree
+Shining Creek Cavern|Cave Crickets inside
+The Giant Teapot|Ants / more insects during Tea Time
+Watoga Underground|Ants
+Southhampton Estate|Bloodbugs
+Ransacked Bunker|Bloodbugs
+New River Gorge Resort|Bloatflies
+World of Corn|Bloatflies and Burning Radscorpions nearby
+Moonshiner's Shack|Ticks
+Gilman Lumber Mill|Ticks
+The Freak Show|Stingwings
+Bleeding Kate's Grindhouse|Stingwings
+Kiddie Corner Cabins|Radscorpions can spawn
+Carleton Mine|Radscorpions during the Raider quest
+Fort Defiance|Radroaches inside
+Flatwoods Lookout|Radroaches inside or around the tower
+Camp Adams|Campfire Tales / bloodbugs, ticks and other insects
+Treetops|Honey Beasts
+Landview Lighthouse|Fireflies during Path to Enlightenment
+
+[small_wildlife|Small wildlife|lime|Photos, cooking and daily challenges]
+@Many of these animals are passive. Wildlife in the same encounter pool may rotate.
+Sunday Brothers' Cabin|Beavers nearby
+Fisherman's Rest|Beavers and cats
+Southern Belle Motel|Cat
+Foundation|Chickens nearby
+The Trading Post|Chickens
+Big Fred's BBQ Shack|Foxes around the shack
+The Whitespring Golf Club|Frogs by the pool
+The Whitespring Service Entrance|Rabbits in the grass
+Yellow Sandy's Still|Rabbits
+Flatwoods|Opossums around town
+Green Country Lodge|Opossums and Mole Rats nearby
+The Whitespring Resort|Squirrels around the grounds
+Riverside Manor|Rats in quest interior
+The Rusty Pick|Radrats can appear outside
+Gauley Mine|Mole Rats
+Hillfolk Hotdogs|Mole Rats
+
+[large_wildlife|Large wildlife|lime|Herds, canines and meat for challenges]
+@Some wolves and varmints use rotating encounters. See Large Mutated Creatures for Yao Guai.
+Flatwoods|Brahmin in town / dogs can appear
+The Wayward|Brahmin by the inn
+Big Bend Tunnel East|Brahmin at Blue Ridge camp
+Pleasant Valley Station|Brahmin
+Colonel Kelly Monument|Radstag herds
+Kiddie Corner Cabins|Radstag herds or other creatures
+Toxic Dried Lakebed|Radstag herds in the area
+Aaronholt Homestead|Dogs and Mongrels
+Philippi Battlefield Cemetery|Wild Mongrels nearby
+Overseer's Camp|Dogs or Mongrels nearby
+Tyler County Fairgrounds|Wolf packs during Leader of the Pack
+Autumn Acre Cabin|Wild dogs or wolves can spawn
+Naked Creek|Thrasher in Skyline Valley
+Welch Station|Mole Rat Brood Mother can spawn nearby
+
+[ohio|Burning Springs|orange|Ohio hostiles, bounties and events]
+@Encounters along roads or railway tracks can rotate. The Ghoul offers bounties in Highway Town.
+Highway Town|Bounties / Burning Stingwings nearby
+Abraxodyne Chemical Power Substation|Rust Raiders and Corrosive Stingwings
+The Rust Kingdom|Rust Raiders, Burning Deathclaws and scorpions
+Dino Peaks Mini Golf|Burning or Rusted Deathclaw
+Ash Cave|Radhogs near the windmill southwest
+Honey Well Apiary|Radhog encounters in the surrounding area
+Tycoon Lake|Bleached Ogua, Burning Radscorpions and Sinkhole Solutions
+Jackson Junkyard|Burning Radscorpions / Gearin' Up when active
+Railroad Service Yard|Burning Radscorpion encounters
+World of Corn|Burning Radscorpions / Bloatflies in the region
+Hocking Hills Train Station|Check rail corridor for rotating spawns
+Old Danielson Cabin|Check the area for rotating Burning Springs wildlife
+
+[weapons|Weapons & plans|gold|Boss heavy guns, a daily driver and a VATS rifle]
+@Gauss Minigun is the boss/raid pick. Holy Fire is an easier first target. The Fixer is the stealth/VATS option.
+@These are acquisition points. Event rewards are random / quest and vendor requirements are shown below.
+The Crater|Gauss Minigun plan via Mortimer at Raider Ally / 2mm EC
+Whitespring Bunker|Gatling Plasma plan / MODUS Armory / plasma cores
+Sacramental Glade|Holy Fire / Beasts of Burden reward / fuel
+Pylon Ambush Site|The Fixer plan / Encryptid after quest unlock / .45
+Lewisburg|Start Lying Lowe at Van Lowe Taxidermy
+Vault 79|Plasma Caster plan / Regs, bullion / plasma cartridges
+Middle Mountain Pitstop|Elder's Mark / Safe and Sound reward / .45
+Camp McClintock|Enclave route / military training if quest asks
+Abandoned Waste Dump|Bunker Buster starts the Enclave questline
+The Rusty Pick|Legendary exchange and Purveyor scrip purchases
+
+[armor|Armor & progression|blue|Best all-round plans, mining gear and raid Power Armor]
+@Pick Secret Service for regular armor, Excavator for mining, or work up to Union/Vulcan for Power Armor.
+@Gold Bullion, Stamps and raid drops are separate currencies or reward paths.
+Vault 79|Secret Service armor & jetpack plans / Regs
+Garrahan Mining Headquarters|Excavator PA / Miner Miracles, level 25+
+The Whitespring Resort|Union PA & Auto Axe plans / Giuseppe in Refuge / Stamps
+Fort Atlas|Hellcat PA / complete the Brotherhood's The Catalyst quest
+Gleaming Depths|Vulcan PA and plans / raid-stage rewards
+The Crater|Gold press / Raiders bullion vendor in the Core
+Foundation|Gold press / early bullion and Settler reputation
+The Wayward|Smiley sells weekly bullion for caps after the vault raid
+The Rusty Pick|Turn in spare legendary gear for scrip
+
+[ammo|Ammo & materials|orange|Feed your weapons and stock your crafting bench]
+@2mm EC uses lead and steel. Plasma cores use copper, lead, nuclear material and plastic.
+@Fuel uses acid, oil and steel. The Fixer and Elder's Mark use .45. Craft at a Tinker's Workbench.
+@Daily Ops or Expeditions / bring the weapon you want ammo for. Craft plasma cores instead of relying on contextual drops.
+Lucky Hole Mine|Lead ore / Excavator PA boosts ore yield
+Charleston Fire Department|Lead weights in the gym
+Green Country Lodge|Lead weights / quick Forest stop
+West Tek Research Center|Steel from scrapping mutant weapons
+Tanagra Town|Cave Cricket acid / climb toward the cave
+Toxic Larry's Meat 'n Go|Snallygaster acid
+Hemlock Holes Maintenance|Acid extractors / workshop PvP area
+Silva Homestead|Corn for vegetable starch adhesive
+Billings Homestead|Razorgrain / food and challenge stop
+Watoga High School|Plastic from cafeteria items
+Sugar Grove|Fans for screws / electronics and junk
+The Whitespring Resort|Expeditions / choose Atlantic City for contextual ammo
+Summersville|Burnt books for resetting world pickups
+Converted Munitions Factory|Ammo workshop / capture can invite PvP
+
+[farms|XP, caps & loot|gold|Repeatable kills, public events and useful rewards]
+@Try West Tek solo. For a change of pace try an Expedition, then watch the public-event feed.
+@Sell cooked Gulper Slurry or spare gear for caps. Scrap gear for crafting material or legendary effects.
+West Tek Research Center|Solo XP and steel / clear the interior
+Foundation Outpost|Eviction Notice / legendary Super Mutants
+Emmett Mountain Disposal Site|Radiation Rumble / ghoul waves and XP
+Sunday Brothers' Cabin|Moonshine Jamboree / XP and Gulper Slurry
+The Whitespring Resort|Expeditions / The Most Sensational Game / XP, ammo, Stamps
+Blackwater Mine|Uranium Fever / Mole Miners and gear
+Sons of Dane Compound|One Violent Night / ghouls and a Wendigo
+Pylon Ambush Site|Encryptid / modules and chance at The Fixer plan
+Arktos Pharma|Project Paradise / boss creatures and rare rewards
+Monongah Mine|A Colossal Problem / Wendigo screws and acid
+The Rusty Pick|Legendary exchange / spend scrip
+Nuka-World On Tour|Public events, vendors and crafting benches
+
+[bosses|Bosses & rare enemies|violet|Nukes, raids, expeditions and rotating encounters]
+@Nuke bosses require their event to be active. Infestations and seasonal bosses rotate / check the live map.
+@Open Expeditions for Atlantic City Overgrown, Showmen and Lesser Devils, or Pitt Trogs and Fanatics.
+Fissure Site Prime|Scorchbeast Queen / Scorched Earth
+Monongah Mine|Earle Williams and Wendigo Spawn / A Colossal Problem
+Abandoned Mine Shaft 2|Nuke target to trigger Seismic Activity at Nuka-World
+Hawksbill Weather Station|Storm Goliaths / Neurological Warfare
+Gleaming Depths|EN06 Guardian, Mole Miners, Epsilon Squad, Ultracite Terror
+Nuka-World On Tour|Ultracite Titan during Seismic Activity at the coaster
+Pylon Ambush Site|Imposter Sheepsquatch / Encryptid
+Sons of Dane Compound|Nightstalker Wendigo / One Violent Night
+Middle Mountain Pitstop|Blue Devil / Safe and Sound
+Sacramental Glade|Ogua / Beasts of Burden
+Highway Town|Head Hunts and legendary bounty targets
+The Whitespring Resort|Expedition entry / Atlantic City and The Pitt
+The Rose Room|Start the Russo Family questline for the Jersey Devil
+Camp Adams|Flatwoods Monster or other Campfire Tales finale
+Point Pleasant|Mothman Equinox when scheduled

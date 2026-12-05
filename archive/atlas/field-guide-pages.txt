@@ -1,0 +1,142 @@
+[index|Daily & weekly index|gold|Follow the challenge wording, then jump to its page]
+@DAILIES & WEEKLIES|02 Super Mutants|03 Mirelurks|04 Mirelurk eggs|05 Mutated kills|06 Mutated events
+@WEAPONS BY SOURCE|07 World pickups|08 Quest rewards|09 Event drops|10-12 Honorable mentions|13 Vendor plans
+@ARMOR & AMMO|14 Quest armor|15 Vendor and raid armor|16 Ammo by weapon
+@FARMING|17 Solo XP and scrap|18 Public event routes|19 Expeditions and Daily Ops
+@ENEMY LOOKUP|20 Scorched|21 Ghouls, Lost and miners|22 Factions and hounds|23 Robots|24 Cryptids|25 Insects|26-31 Wildlife, scrap and regions|32 Bosses
+[clear:super_mutants|Daily - Super Mutants]
+[clear:mirelurks|Daily - Mirelurks]
+
+[daily_eggs|Daily - Mirelurk eggs|mint|First try Highland Marsh or Mire's Eye]
+@Search the nests along the water. Some hatch instead of giving a collectible egg.
+Highland Marsh|Marsh nests and the surrounding shoreline
+Mire's Eye|Cave nests around the water and carcass
+Ohio River Adventures|Follow the west edge of Appalachia south along the river
+Hemlock Springs Dump|Search the nests inside the dump area
+Grafton Dam|Three reported inside the dam
+Abandoned Convoy|Three reported at the convoy
+
+[mutated_kills|Daily - Mutated kills|lime|Daily Ops or a green DNA public event]
+@Choose Daily Ops in World Activity or join a Daily Ops team. Uplink gives steady waves while you hold an uplink.
+@You can also get kills in an active Mutated Public Event. Look for its green DNA icon on the normal map.
+@Check the challenge wording for any team, costume or kill-method requirement.
+[mutated_events|Weekly - Mutated events|lime|Use the green DNA icon in World Activity]
+@During the Mutated Public Events rotation, a mutated event can appear at the top of the hour.
+@Join the green event and finish it. These pins are possible venues. The live map shows which event is up.
+Eviction Notice|Foundation Outpost / mutant waves|Foundation Outpost
+Moonshine Jamboree|Sunday Brothers' Cabin / gulper waves|Sunday Brothers' Cabin
+Uranium Fever|Blackwater Mine / mole miners|Blackwater Mine
+Test Your Metal|Metal Dome / robots|Metal Dome
+One Violent Night|Sons of Dane Compound / ghoul waves|Sons of Dane Compound
+Line in the Sand|Fort Defiance / Scorched waves|Fort Defiance
+
+[world_best|World - Best pickups|gold|Grab a base weapon directly from the world]
+@Chainsaw is the first pick. It uses no ammo. Scrap spare saws for Dual Bar and look for the Flamer mod at station vendors.
+Chainsaw|Metal Dome / small metal shed up the ramp across the arena|Metal Dome
+Chainsaw|Crimson Prospect / bottom shelf beside the bus southwest|Crimson Prospect
+Chainsaw|Ranger District Office / barn cabinet opposite the cages|Ranger District Office
+Handmade Rifle|Big Bend Tunnel West / side passage by a skeleton / 5.56|Big Bend Tunnel West
+Handmade Rifle|Berkeley Springs / Amelia Espresso roof near church / 5.56|Berkeley Springs
+.50 Cal Machine Gun|Clarksburg / wrecked truck southeast of town / .50|Clarksburg Shooting Club
+
+[quest_best|Quests - Best weapons|blue|Start points and the names of the quests]
+@Pick Final Word for heavy guns, The Fixer for stealth rifles, or Slug Buster for a plasma build.
+Final Word|Rescue Beckett at Rollins Labor Camp and place him at C.A.M.P.|Rollins Labor Camp
+Final Word|Watoga Underground / finish Beckett's Thicker Than Water / .50|Watoga Underground
+The Fixer|Lewisburg / start Lying Lowe and follow Wolf in Sheep's Clothing / .45|Lewisburg
+Slug Buster|Vault 79 / side with Raiders in Buried Treasure and have Ra-Ra open the side room|Vault 79
+
+[event_best|Events - Best weapons|orange|Watch World Activity for these public events]
+@Event reward pools are random. Holy Fire is the everyday close-range pick. BERTHA chains hits across crowds.
+Holy Fire|Beasts of Burden at Sacramental Glade / fuel|Sacramental Glade
+Elder's Mark|Safe and Sound at Middle Mountain Pitstop / .45|Middle Mountain Pitstop
+V63-BERTHA|Dangerous Pastimes at TM-03 / fusion cells|Thunder Mountain Substation TM-03
+The Fixer plan|Encryptid at Pylon Ambush Site / complete The Lowe-Down first|Pylon Ambush Site
+
+[world_mentions|World - Honorable mentions|gold|Extra picks and a dependable place to look]
+@Each pin tells you whether to pick up the weapon or look for an enemy carrying it.
+Alien Blaster|Broken safe in the ruined house at the pond west of the cemetery|Philippi Battlefield Cemetery
+Alien Blaster ammo|TNT Dome #2 / key hunt or farm equipped in Daily Ops|Black Mountain Ordnance Works
+Gatling Gun|Lucky Hole Mine / chance from the cultist by the altar / 5mm|Lucky Hole Mine
+
+[quest_mentions|Quests - Honorable mentions|blue|Named guns and melee rewards]
+@These are quest rewards. Start at the pin and follow the named quest.
+Perfect Storm|Wavy Willard's / Cold Case from Miss Annie / 10mm|Wavy Willard's Water Park
+The Fact Finder|Fort Atlas / Mother of Invention / .44|Fort Atlas
+Black Diamond|Top of the World / Rose's Flavors of Mayhem / melee|Top of the World
+
+[event_mentions|Events - Honorable mentions|orange|More weapons worth checking the event feed for]
+Red Terror|Dangerous Pastimes at TM-03 / LMG / .308|Thunder Mountain Substation TM-03
+Foundation's Vengeance|Eviction Notice at Foundation Outpost / minigun / 5mm|Foundation Outpost
+The Kabloom|Safe and Sound at Middle Mountain Pitstop / shotgun shells|Middle Mountain Pitstop
+Grand Finale|Seismic Activity at Nuka-World on Tour / cannonballs|Nuka-World On Tour
+Anchorage Ace|Neurological Warfare at Hawksbill / 10mm|Hawksbill Weather Station
+
+[weapon_vendors|Vendors - Weapon plans|blue|Buy plans, then craft the weapon]
+Gauss Minigun|The Crater / Mortimer at Raider Ally / 750 bullion / 2mm EC|The Crater
+Gatling Plasma|Whitespring Bunker / MODUS Armory / plasma cores|Whitespring Bunker
+Plasma Caster|Vault 79 / Regs / bullion / plasma cartridges|Vault 79
+Auto Axe|Whitespring Refuge / Giuseppe / Stamps / no ammo|The Whitespring Resort
+
+[quest_armor|Armor - Quest unlocks|blue|Armor you can work toward through quests]
+Civil Engineer armor|Rose Room / complete the Atlantic City story quests|The Rose Room
+Excavator Power Armor|Garrahan Mining HQ / Miner Miracles at level 25 or higher|Garrahan Mining Headquarters
+Hellcat Power Armor|Fort Atlas / follow the Brotherhood line through The Catalyst|Fort Atlas
+
+[advanced_armor|Armor - Vendors and raids|blue|Three endgame routes]
+Secret Service|Vault 79 / buy plans and jetpack from Regs with bullion|Vault 79
+Union Power Armor|Whitespring Refuge / buy plans from Giuseppe with Stamps|The Whitespring Resort
+Vulcan Power Armor|Gleaming Depths / raid drops and plans|Gleaming Depths
+Bullion exchange|Foundation / turn in Treasury Notes at the gold press|Foundation
+
+[ammo_by_weapon|Ammo - By weapon|mint|Know what to keep and where to stock up]
+@Chainsaw and Auto Axe use no ammo. Fixer and Elder's Mark use .45. Handmade uses 5.56. Final Word uses .50.
+@Holy Fire uses fuel. Gauss Minigun uses 2mm EC. Gatling Plasma uses plasma cores. Plasma Caster uses plasma cartridges.
+@Craft at a Tinker's Workbench, or enter Daily Ops or an Expedition with the weapon equipped. Craft cores directly.
+Lead|Lucky Hole Mine / ore / bring Excavator PA|Lucky Hole Mine
+Lead weights|Charleston Fire Department gym|Charleston Fire Department
+Steel|West Tek / scrap mutant weapons|West Tek Research Center
+Acid for fuel|Toxic Larry's / loot Snallygasters|Toxic Larry's Meat 'n Go
+Plastic for plasma cores|Watoga High School / cafeteria junk|Watoga High School
+
+[solo_xp|Farm - Solo XP and scrap|lime|Pick one quick trip]
+West Tek|Best first stop for repeatable mutant XP and steel|West Tek Research Center
+Morgantown Airport|Scorched in smaller groups / early XP|Morgantown Airport
+Whitespring Golf Club|Feral Ghoul packs in the clubhouse|The Whitespring Golf Club
+Welch|Mole Miners and scrap|Welch
+Summersville|Burnt books in the north house / world pickup-reset route|Summersville
+
+[event_xp|Farm - Public event loot|orange|Join the event from World Activity when it appears]
+Eviction Notice|Foundation Outpost / legendary equipment and Super Mutants|Foundation Outpost
+Radiation Rumble|Emmett Mountain Disposal Site / ghoul waves and XP|Emmett Mountain Disposal Site
+Moonshine Jamboree|Sunday Brothers' Cabin / XP and Gulper Slurry for caps|Sunday Brothers' Cabin
+Uranium Fever|Blackwater Mine / mole miners and gear|Blackwater Mine
+A Colossal Problem|Monongah Mine / wendigo screws and acid / nuke event|Monongah Mine
+
+[ops|Farm - Expeditions and Ops|blue|Use the menus on the live map]
+@For .45, fuel, 2mm EC or other contextual ammo, carry and use the matching gun.
+@Choose Atlantic City and The Most Sensational Game for XP, ammo and Stamps. Daily Ops also give contextual ammo.
+@Use the active Daily Ops listing in World Activity. Swap to the weapon you need ammo for before fighting.
+Giuseppe|Whitespring Refuge / spend Expedition Stamps on plans|The Whitespring Resort
+
+[reuse:scorched|Enemy lookup - Scorched]
+[reuse:ghouls_lost|Enemy lookup - Ghouls, Lost and miners]
+[reuse:factions|Enemy lookup - Factions and hounds]
+[reuse:robots|Enemy lookup - Robots]
+[reuse:cryptids|Enemy lookup - Cryptids]
+[reuse:bugs|Enemy lookup - Insects]
+[reuse:small_wildlife|Enemy lookup - Small wildlife]
+
+[pickups|Daily - Forage and scrap|lime|Quick stops for common collection challenges]
+Corn|Silva Homestead / field beside the farm buildings|Silva Homestead
+Razorgrain|Billings Homestead / field by the house|Billings Homestead
+Lead|Charleston Fire Department / weights in the gym|Charleston Fire Department
+Plastic|Watoga High School / cafeteria trays and utensils|Watoga High School
+Screws|Sugar Grove / desk fans and office junk|Sugar Grove
+Wood|Sylvie & Sons Logging Camp / log piles|Sylvie & Sons Logging Camp
+
+[reuse:giants|Enemy lookup - Large creatures]
+[reuse:wetlands|Enemy lookup - Swamp and shore]
+[reuse:large_wildlife|Enemy lookup - Herds and canines]
+[reuse:ohio|Enemy lookup - Burning Springs]
+[reuse:bosses|Events - Bosses and rare enemies]

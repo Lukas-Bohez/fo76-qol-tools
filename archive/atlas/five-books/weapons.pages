@@ -1,0 +1,94 @@
+[index_weapons|Weapons|gold|Pick a source, then check ammo or upgrades]
+@02 World pickups|03 World honorable mentions|04 Quest rewards|05 Quest honorable mentions
+@06 Event drops|07 Event honorable mentions|08 Vendor plans|09 Picks by playstyle|10 Ammo by weapon
+@11 Heavy ammo and cores|12 Ballistic ammo and frags|13 Fuel and energy materials|14 Chainsaw and Auto Axe
+@15 Quest armor|16 Vendor and raid armor|17 World Power Armor|18 Legendary gear|19 Caps and currency|20 Solo XP and scrap
+@On PC, use F in Nearby Corpses for caps, selected ammo and frag grenades. Pick up cores and bulky ammunition by hand when you need them.
+[reuse:world_best|World pickups - Best weapons]
+[reuse:world_mentions|World pickups - Honorable mentions]
+[reuse:quest_best|Quest rewards - Best weapons]
+[reuse:quest_mentions|Quest rewards - Honorable mentions]
+[reuse:event_best|Event drops - Best weapons]
+[reuse:event_mentions|Event drops - Honorable mentions]
+[reuse:weapon_vendors|Vendor weapon plans]
+
+[weapon_playstyles|Recommended weapons by playstyle|gold|Pick one weapon you can feed and one backup]
+@A good all-round starting pair is an ammo-free Chainsaw and a gun with cheap contextual ammo. Your build, distance and supply determine what works best.
+Chainsaw / Auto Axe|Ammo-free close range / Dual Bar and Flamer on a Chainsaw / Auto Axe plans at Giuseppe|The Whitespring Resort
+The Fixer / Handmade|Stealth and V.A.T.S. rifle choices / .45 and 5.56 respectively|Lewisburg
+Holy Fire|Close-range sustain / Beasts of Burden / uses fuel|Sacramental Glade
+Gatling Plasma|Boss heavy gun option / MODUS Armory plan / uses plasma cores|Whitespring Bunker
+Gauss Minigun|Boss heavy alternative / Mortimer at the Crater / uses 2mm EC|The Crater
+Final Word|Reliable quest heavy gun / Beckett's finale / uses .50|Watoga Underground
+V63-BERTHA|Crowd tagging at public events / uses fusion cells|Thunder Mountain Substation TM-03
+
+[reuse:ammo_by_weapon|Ammo by weapon]
+
+[weapon_heavy_ammo|Heavy ammo and cores|orange|Pick these up only if your build needs them]
+@F leaves fusion cores, plasma cores, harpoons, missiles, mini nukes, cannonballs and 40mm rounds behind. Frag Grenades are on the list.
+@Gatling Plasma uses plasma cores. Gatling Laser and Power Armor use fusion cores. A prime weapon generally needs its named Ultracite ammo.
+Fusion cores|Claim a powered plant workshop to use its fusion core processor / PvP can be enabled|Poseidon Energy Plant Yard
+Plasma cores|Craft at a Tinker's Workbench / copper, lead, nuclear material and plastic|The Whitespring Resort
+Lead ore|Lucky Hole Mine / use Excavator PA for ore yield|Lucky Hole Mine
+Harpoons and heavy explosives|Loot these manually for the weapon you actually carry|Watoga Shopping Plaza
+
+[weapon_ballistic|Ballistic ammo and Frag Grenades|mint|Find easy crafting materials and contextual ammo]
+@Use .45 for The Fixer and Elder's Mark, 5.56 for Handmade, .50 for Final Word, 5mm for Gatling Gun or Minigun, and .308 for Red Terror.
+@Craft ammo or Frag Grenades at a Tinker's Workbench. Use the grenade named in your quest or challenge.
+Charleston Fire Department|Lead weights in the gym|Charleston Fire Department
+West Tek Research Center|Steel from scrapping Super Mutant weapons|West Tek Research Center
+Green Country Lodge|Lead weights / Forest alternative|Green Country Lodge
+Army training camp|Check Camp McClintock's military containers for supplies|Camp McClintock
+Whitespring Mall|Artisan's Corner / Tinker's Workbench and vendors|The Whitespring Resort
+
+[weapon_energy|Fuel, 2mm and energy materials|mint|Use the right energy ammo for the gun]
+@Holy Fire uses fuel. Craft it with acid, oil and steel. Gauss Minigun uses 2mm EC, crafted from lead and steel. Plasma Caster uses cartridges.
+@For contextual ammo, equip the weapon before starting a Daily Op or Expedition. Craft or loot cores separately.
+Toxic Larry's Meat 'n Go|Snallygasters for acid|Toxic Larry's Meat 'n Go
+Tanagra Town|Cave crickets for acid / climb up to the cave|Tanagra Town
+Lucky Hole Mine|Lead for 2mm EC and other ammo|Lucky Hole Mine
+Watoga High School|Scrap cafeteria plastic for energy crafting|Watoga High School
+RobCo Research Center|Electronics / check junk for copper and nuclear material|RobCo Research Center
+Hemlock Holes Maintenance|Acid extractor workshop / claim can allow PvP|Hemlock Holes Maintenance
+
+[weapon_melee|Chainsaw and Auto Axe upgrades|gold|Run without ammo and keep AP available]
+@Pick up several Chainsaws and scrap extras to learn Dual Bar. Buy a Flamer loose mod if a station vendor stocks it. Keep the highest useful level weapon for your character.
+@The Auto Axe uses no ammo and is a separate plan. Buy with Stamps at Giuseppe. Check the actual vendor stock for mod plans.
+Metal Dome|Chainsaw / shed on the far side of the arena|Metal Dome
+Crimson Prospect|Chainsaw / shelf near the southwest bus|Crimson Prospect
+Ranger District Office|Chainsaw / cabinet opposite the cages in the barn|Ranger District Office
+Watoga Station|Check vendor for the Chainsaw Flamer mod box|Watoga Station
+Giuseppe|Auto Axe and mod plans / Whitespring Refuge / Stamps|The Whitespring Resort
+
+[reuse:quest_armor|Armor from quests]
+[reuse:advanced_armor|Armor from vendors and raids]
+
+[weapon_pa|World Power Armor frames|blue|Check the spawn and inspect the pieces before investing]
+@World frames can be empty or already looted. Pieces have level requirements. Take a Fusion Core when you plan to use a frame.
+Morgantown Trainyard|Green railcar with a crane above it|Morgantown Trainyard
+Aaronholt Homestead|Locked shed next to the three silos|Aaronholt Homestead
+Point Pleasant|Hardware store roof|Point Pleasant
+New Appalachian Central Trainyard|Warehouse beside the ramp of the green railcar|New Appalachian Central Trainyard
+Ripper Alley|Raider frame in a rock alcove uphill, near the lookout|Ripper Alley
+Solomon's Pond|Check the Power Armor Station near the house|Solomon's Pond
+
+[weapon_mods|Legendary gear and gun upgrades|blue|Decide what to keep, scrap or exchange]
+@Keep gear you use. Scrap unwanted legendary gear for a chance at learning or receiving its effects, or exchange it for scrip. These are separate choices.
+@Learn the base Gatling Plasma plan before chasing rare mods. Some mod plans can appear in Enclave activity rewards or government supply crates.
+Whitespring Bunker|MODUS Armory / base Gatling Plasma plan|Whitespring Bunker
+Morgantown Airport|Collision Course crate / rare Gatling Plasma mod plans|Morgantown Airport
+Watoga Shopping Plaza|Check Vendor Bot Phoenix for rare loose mods|Watoga Shopping Plaza
+The Rusty Pick|Legendary exchange and Purveyor scrip purchases|The Rusty Pick
+Foundation Outpost|Eviction Notice / legendary gear for scrap or exchange|Foundation Outpost
+Gleaming Depths|Raid stages / late-game legendary rewards|Gleaming Depths
+
+[weapon_currency|Caps, bullion, scrip and stamps|gold|Use the currency tied to your gear goal]
+Caps|Sell unwanted gear or cook and sell Gulper Slurry / NPC vendor caps are limited|Sunday Brothers' Cabin
+Gold Bullion|Exchange Treasury Notes / Foundation and Crater Gold Press Machines|Foundation
+Regs|Vault 79 / Secret Service and other gold plans after the vault story|Vault 79
+Mortimer|Crater Core / Raider rank can gate gold plans|The Crater
+Giuseppe|Whitespring Refuge / exchange Expedition Stamps|The Whitespring Resort
+Purveyor|Rusty Pick / exchange unwanted legendaries for scrip|The Rusty Pick
+Smiley|The Wayward / weekly caps-to-bullion purchase after the Vault 79 story|The Wayward
+
+[reuse:solo_xp|Solo XP and scrap]

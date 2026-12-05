@@ -3,10 +3,14 @@
 Ammo: lead, steel, gunpowder (gunpowder = cloth + acid). Rifle: wood, steel, spring,
 screw, oil, gear, adhesive, copper. Heavy junk is skipped. Run with the game closed;
 without --install it only prints the list.
+
+Use --storage-recovery to keep the current manual loot list, limit automatic
+looting to supplies, and switch off the optional local carry-weight check.
 """
-import json, shutil, struct, subprocess, sys
+import json, os, shutil, struct, subprocess, sys
 from datetime import datetime
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 from esm import *
 
@@ -24,6 +28,63 @@ LIMIT = {"Lead": 3, "Gunpowder": 3, "Screw": 5, "Spring": 5, "Gear": 5, "Oil": 3
          "Copper": 3, "Acid": 1, "Steel": 0.5, "Wood": 0.5, "Cloth": 0.5}
 SKIP = ("zzz", "miscmod", "dlc04_miscmod", "post", "comp_", "w05_comp", "pts_", "score_", "atx_",
         "debug", "del", "cut_", "test", "p01l_test", "bulk_customer", "w05_mq", "w05_re", "burn_sq")
+
+
+def storage_recovery(path, install):
+    raw = path.read_bytes()
+    config = json.loads(raw.decode("utf-8-sig"))
+    loot = config["lootConfig"]
+    transfers = config["transferConfig"]
+    if not transfers:
+        raise SystemExit("The existing configuration has no manual transfer profile.")
+    supplies = set(loot.get("junkExempt") or SUPPLIES)
+    filtered = [name for name in loot["itemNames"] if name in supplies]
+    if not filtered:
+        raise SystemExit("The configured loot list has no known supplies.")
+    imports = [section for section in transfers if section.get("direction") == "FROM_CONTAINER"]
+    if not imports:
+        raise SystemExit("The existing configuration has no FROM_CONTAINER profile.")
+    if loot["itemNames"] == filtered and all(section.get("junkWeightLimit", 0) == 0
+                                              for section in [loot, *imports]):
+        print("The storage-recovery profile is already active.")
+        return
+
+    loot["itemNames"] = filtered
+    for section in [loot, *imports]:
+        section["junkWeightLimit"] = 0
+    print(f"Automatic loot will keep {len(filtered)} supply names. Manual loot keeps its existing list.")
+    if not install:
+        return
+
+    running = subprocess.check_output(
+        ["tasklist", "/NH", "/FO", "CSV", "/FI", "IMAGENAME eq Fallout76.exe"]
+    )
+    if b'"fallout76.exe"' in running.lower():
+        raise SystemExit("Close Fallout 76 first.")
+    out = json.dumps(config, indent=2, ensure_ascii=False) + "\n"
+    if b"\r\n" in raw:
+        out = out.replace("\n", "\r\n")
+    encoding = "utf-8-sig" if raw.startswith(b"\xef\xbb\xbf") else "utf-8"
+    backup = path.with_name(path.name + datetime.now().strftime(".before-storage-%Y%m%d-%H%M%S-%f.bak"))
+    with NamedTemporaryFile(dir=path.parent, suffix=".stage", delete=False) as file:
+        staged = Path(file.name)
+        file.write(out.encode(encoding))
+    try:
+        if path.read_bytes() != raw:
+            raise SystemExit("The loot configuration changed while the update was being staged.")
+        with backup.open("xb") as file:
+            file.write(raw)
+        os.replace(staged, path)
+    finally:
+        staged.unlink(missing_ok=True)
+    if json.loads(path.read_text(encoding=encoding)) != config:
+        raise OSError(f"Installed settings failed verification. The original is saved at {backup}.")
+    print(f"Installed. Backup: {backup}")
+
+
+if "--storage-recovery" in sys.argv:
+    storage_recovery(CONFIG, "--install" in sys.argv)
+    sys.exit(0)
 
 e = Esm()
 s = strings()

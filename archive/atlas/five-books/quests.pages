@@ -1,0 +1,127 @@
+[index_quests|Quests|blue|Find the start point and the next step]
+@02 Vault and Responders|03 Wastelanders / bullion|04 Enclave and silos|05 Brotherhood
+@06 Skyline Valley|07 Burning Springs|08 The Slasher|09 Atlantic City story|10 Fishing and bait
+@11 Scouts and backpack|12 Quick repeatable quests|13 Faction reputation|14 Allies|15 Side quest unlocks
+@16 Large creatures|17 Swamp and shore|18 Small wildlife|19 Herds and canines|20 Burning Springs wildlife
+@Use the live quest marker for objectives that move. Book 5 lists the weapons and armor gained from specific quests.
+[quest_early|Vault and Responders|blue|Early main story routes without level assumptions]
+Vault 76|Reclamation Day / exit and follow the Overseer route|Vault 76
+The Wayward|Wayward Souls / talk to Duchess and follow the Wayward quests|The Wayward
+Flatwoods|First Contact and Thirst Things First / learn the Responders' basics|Flatwoods
+Morgantown Airport|Final Departure / search the Responders' terminal and supply area|Morgantown Airport
+AVR Medical Center|An Ounce of Prevention / use the lab to build an inoculation|AVR Medical Center
+Charleston Fire Department|Into the Fire / Fire Breathers exams and field test|Charleston Fire Department
+Top of the World|Follow Rose's quests when the main story sends you here|Top of the World
+Fort Defiance|Defiance Has Fallen / Brotherhood and Scorched story route|Fort Defiance
+
+[quest_vault|Wastelanders and Vault 79|gold|Follow both factions up to the siding decision]
+@Meet the Overseer and advance the inoculation. The Vault 79 heist has a side choice, so finish the faction introductions you want before committing.
+Overseer's Home|The New Arrivals / meet the Overseer and follow the inoculation objectives|Overseer's Home
+Foundation|Trade Secrets and the Settler preparations / then All That Glitters if you side with them|Foundation
+The Crater|Cheating Death and the Raider preparations / then Buried Treasure if you side with them|The Crater
+Vault 79|Secrets Revealed / unlock Regs and Vault 79 spending|Vault 79
+Slug Buster|During Buried Treasure, help Ra-Ra and ask her to open the optional room|Mysterious Cave
+Gold Press|Turn in Treasury Notes at Foundation or Crater|Foundation
+Weekly bullion|Smiley upstairs at The Wayward after the Vault 79 storyline|The Wayward
+
+[quest_enclave|Enclave and missile silos|blue|Unlock the Whitespring bunker, then earn silo access]
+@Bunker Buster starts with the cave shelter. Follow One of Us and Officer on Deck before trying Mission Countdown.
+Abandoned Waste Dump|Bunker Buster / find the route into the abandoned bunker|Abandoned Waste Dump
+Whitespring Bunker|One of Us and Officer on Deck / work with MODUS|Whitespring Bunker
+Camp McClintock|Back to Basic / finish the military training if needed|Camp McClintock
+Site Alpha|Missile silo entrance / use a Nuclear Keycard and the current code|Site Alpha
+Site Bravo|Alternate missile silo entrance|Site Bravo
+Site Charlie|Alternate missile silo entrance|Site Charlie
+Fissure Site Prime|Scorched Earth trigger target / see Book 4 for bosses|Fissure Site Prime
+
+[quest_brotherhood|Brotherhood of Steel|blue|Start at Fort Atlas for Steel Dawn and Steel Reign]
+@Tune the Brotherhood message or follow Welcome to the Neighborhood. The Catalyst rewards Hellcat Power Armor. Mother of Invention rewards The Fact Finder.
+Fort Atlas|Forging Trust, Mother of Invention and later Brotherhood quests|Fort Atlas
+Vault 96|A Satisfied Conscience / investigate with Scribe Valdez before The Catalyst|Vault 96
+Fort Defiance|Original Appalachian Brotherhood story, separate from the Fort Atlas line|Fort Defiance
+Camp Venture|Visit the Brotherhood camp when the original quest chain sends you here|Camp Venture
+
+[quest_skyline|Skyline Valley and Vault 63|violet|Start with the Vault-Tec broadcast]
+@An Unlikely Invitation leads into Into Lands Unknown. Keep the currently active quest marker on while moving through the storm.
+Vault 63|Follow An Unlikely Invitation and the signposted entrance|Vault 63
+Dark Hollow Manor|Into Lands Unknown / main Skyline Valley story route|Dark Hollow Manor
+Shining Creek Cavern|Skyline Valley story and creature encounters|Shining Creek Cavern
+The Trading Post|Regional stop and vendor hub|The Trading Post
+Hawksbill Weather Station|Storm Goliaths venue / see Events book for the nuke trigger|Hawksbill Weather Station
+
+[quest_ohio|Burning Springs story|orange|Follow the new main quest across the Ohio River]
+@Follow the Burning Springs quest marker into Ohio, then An Audience with the King. The bounty system starts separately from ordinary world kills.
+Point Pleasant|Eastern approach toward Burning Springs / follow your quest marker|Point Pleasant
+Highway Town|Meet the Ghoul for Grunt Hunts and Head Hunts|Highway Town
+The Rust Kingdom|An Audience with the King / Rust King storyline|The Rust Kingdom
+Hocking Hills Train Station|Travel hub and starting point for the surrounding region|Hocking Hills Train Station
+Jackson Junkyard|Gearin' Up public event / see Book 4|Jackson Junkyard
+Tycoon Lake|Sinkhole Solutions public event / see Book 4|Tycoon Lake
+
+[quest_slasher|The Slasher and Disturbed Grave|violet|Follow the active radio broadcast and your quest log]
+@Tune Breaking News in your Pip-Boy to begin The Slasher. Follow The Debunker as later stages become available.
+@Masked Truth starts the arc. Secrets to the Grave unlocks the repeatable Disturbed Grave. Read the Phantom Map, bring a shovel, and check the marked area.
+@For a Slasher task that says Head Hunt, Daily Op, Infestation or Uninvited Guest, use that specific activity. The exact grave and target can move.
+Highway Town|Head Hunt contact / follow the actual bounty marker|Highway Town
+Freddy Fear's House of Scares|Named costume-emote challenge location|Freddy Fear's House of Scares
+
+[quest_atlantic|Atlantic City story|blue|Start at The Rose Room for Civil Engineer plans]
+The Rose Room|Opportunity Knocking / follow the Russo Family story|The Rose Room
+The Rose Room story route|All the World's a Stage, Honor Bound, then Sins of the Father / armor plans across the chain|The Rose Room
+Whitespring Refuge|Separate Expedition routes launch from the Expeditions menu / Giuseppe exchanges Stamps|The Whitespring Resort
+
+[quest_fishing|Fishing, bait and rod upgrades|mint|Casting Off unlocks the Fishing Rod]
+Fisherman's Rest|Speak to the crew and finish Casting Off / learn the bait and rod system|Fisherman's Rest
+Big Fish in a Small Pond|Daily fishing quest at Fisherman's Rest / check the requested catch|Fisherman's Rest
+The Mire shoreline|Try different bait and weather for rarer catches|Gulper Lagoon
+Grafton Station|Toxic Valley catch task / river north of the station|Grafton Station
+Highway Town|Burning Springs catch task / water below the highway|Highway Town
+Spruce Knob Lake|Savage Divide fishing from shore|Spruce Knob Lake
+Three Ponds|Skyline Valley fishing from shore|Three Ponds
+
+[quest_backpack|Scouts, backpack and camera|mint|Pick the unlock you want]
+@The Standard Backpack comes from The Order of the Tadpole. Choose accessible exams and badge challenges from the Pioneer Scouts list.
+Pioneer Scout Camp|The Order of the Tadpole / Scout Leader Jaggy|Pioneer Scout Camp
+Kiddie Corner Cabins|Operation Tidy / Scout Leader Pompy|Kiddie Corner Cabins
+Dolly Sods Campground|Stings and Things / collect bug parts|Dolly Sods Campground
+The Whitespring Resort|For Bucket List, inspect the suspicious-person tip on your C.A.M.P. Personal Terminal and follow its actual marker|The Whitespring Resort
+
+[quests_daily|Quick repeatable daily quests|gold|For a SCORE task that asks for a daily quest]
+The Giant Teapot|Strange Brew / hand Sweetwater 10 honey|The Giant Teapot
+Pumpkin House|Trick or Treat? / give Jack 10 pumpkins from nearby|Pumpkin House
+Camden Park|Lucky Mucker, Dross Toss or Chow Line / follow the active ride objective|Camden Park
+Dolly Sods Campground|Stings and Things / bug parts turn-in|Dolly Sods Campground
+Fisherman's Rest|Big Fish in a Small Pond / fishing quest|Fisherman's Rest
+Foundation|Vital Equipment / Ward's daily|Foundation
+The Crater|Retirement Plan or The Importance of Communication|The Crater
+Overseer's Home|Photo Opportunity / ask Davenport for the daily|Overseer's Home
+Whitespring Refuge|Ask the Refuge contacts about the rotating daily tasks|The Whitespring Resort
+
+[quests_reputation|Settler and Raider reputation|gold|Work toward plans gated behind faction rank]
+Foundation|Ward / Vital Equipment for Settlers|Foundation
+The Crater|Rocksy and Wren / Raider daily quests|The Crater
+Overseer's Home|Davenport / turn photos in to the faction you want to favor|Overseer's Home
+Ohio River Adventures|Blackeye / Mirelurk meat hand-in for Raider reputation|Ohio River Adventures
+Sunday Brothers' Cabin|Moonshine Jamboree / Raiders when successful|Sunday Brothers' Cabin
+Foundation Outpost|Eviction Notice / Settlers when successful|Foundation Outpost
+
+[quest_allies|Camp ally questlines|blue|Recruit the ally, place their C.A.M.P. object, then follow the quest]
+Rollins Labor Camp|Narrow Escape / find and rescue Beckett|Rollins Labor Camp
+Watoga Underground|Thicker Than Water / Beckett's finale awards Final Word|Watoga Underground
+Abandoned Bunker|Search for the distress signal that starts Sofia Daguerre's Crash Landing|Abandoned Bunker
+The Crater|Raider Punk can be found at the Crater Core or as a random world encounter|The Crater
+Foundation|Check for the Settler Forager in the settlement or through world encounters|Foundation
+
+[quests_side|Side quests with useful rewards|gold|Use these start points for specific items]
+Lewisburg|Van Lowe Taxidermy / Lying Lowe leads to the Fixer quest chain|Lewisburg
+Garrahan Mining Headquarters|Miner Miracles / Excavator plans and Power Armor Station progression|Garrahan Mining Headquarters
+Wavy Willard's Water Park|Cold Case / Miss Annie awards Perfect Storm|Wavy Willard's Water Park
+Riverside Manor|Into the Mystery / start via a young woman's body and follow the order|Riverside Manor
+Camden Park|Mistaken Identity / unlock local daily minigames|Camden Park
+Watoga Municipal Center|Mayor for a Day / follow the message and mayor's office lead|Watoga Municipal Center
+
+[reuse:giants|Hunting objectives - Large creatures]
+[reuse:wetlands|Hunting objectives - Swamp and shore]
+[reuse:small_wildlife|Hunting objectives - Small wildlife]
+[reuse:large_wildlife|Hunting objectives - Herds and canines]
+[reuse:ohio|Hunting objectives - Burning Springs]

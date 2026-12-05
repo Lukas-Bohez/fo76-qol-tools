@@ -9,7 +9,9 @@ mods and the game's own data files.
 
 - Loots caps, 5.56 rounds, Stimpaks, bobby pins and the junk needed to craft Handmade
   Rifles and their ammo, from corpses and containers.
-- Stops taking junk once it would push you past 90% of carry weight. Supplies are still taken.
+- The optional carry-weight check can stop junk at 90% of carry capacity. The final
+  setup switched it off, kept the manual loot list on **F**, and limited automatic
+  loot to supplies.
 - The junk list is generated from the game's records (which item scraps into which
   component), with weight limits per component, not typed by hand.
 
@@ -125,6 +127,24 @@ building a BA2. Run `python install_contrast.py` to preview installation without
 writing to the game. The installer checks for overlaps with the active custom archive
 list and backs up each existing file it replaces. To remove the overlay, remove
 `AppalachiaTargetContrast.ba2` from `sResourceArchive2List` while the game is closed.
+
+### Restore the final loot settings
+
+Run the storage-recovery profile against an existing Invent-O-Matic configuration.
+It requires the JSON configuration and can run after Fallout has been uninstalled.
+
+```powershell
+python loot_junk.py --config "C:\path\to\inventOmaticStashConfig.json" --storage-recovery
+python loot_junk.py --config "C:\path\to\inventOmaticStashConfig.json" --storage-recovery --install
+```
+
+The change applies to loot taken from containers. Fallout 76 handles regular Stash
+capacity and Fallout 1st access to Scrapbox deposits. See [Bethesda's Scrapbox help](https://help.bethesda.net/app/answers/detail/a_id/48688/).
+
+## Earlier source
+
+The [source archive](archive/README.md) contains the original five-book map pages,
+map and HUD patch scripts, guide data builders, and the earlier contrast tools.
 
 ## Limits
 
