@@ -41,6 +41,19 @@ mods and the game's own data files.
 The newest map features (this list and "Show on map") compile and pass the script
 comparison checks, but have not been verified in game yet.
 
+**Appalachia target contrast** (in-game textures)
+
+- Gives visible enemies and shared faction outfits more contrast. Uses brighter colors
+  for quest objects, challenge pickups, harvestables, and interactable devices.
+- Follows enemy outfits, quest aliases, and challenge records to their models and
+  textures in the local game files. The audit identifies which resources were selected
+  and which targets could not be resolved.
+- Colors follow the model's texture. Anything sharing a texture receives the same color.
+  The original texture sizes, transparency, and mip levels are preserved.
+- The tested World Pets build produced 831 additional textures on my existing
+  mod profile. The archive and load order passed offline checks. The appearance in game
+  is still unverified.
+
 ## Technical notes
 
 - `esm.py` is a small read-only parser for the game's `SeventySix.esm` records and BA2
@@ -87,6 +100,31 @@ python loot_junk.py --install  # write it to the mod's config (with backup)
 python patch_weight.py         # dry run of the weight limit patch
 python patch_weight.py --install
 ```
+
+### Build the contrast archive
+
+Use Windows, Python 3.11 or later with Pillow, and the .NET Framework C# compiler.
+Set `FO76_DIR` as above. If the game stores `Fallout76Custom.ini` outside the usual
+Documents folder, set `FO76_CONFIG` to the full path of that INI.
+
+Run these commands from `src` with Fallout 76 closed.
+
+```powershell
+python -m pip install Pillow
+New-Item -ItemType Directory -Force contrast-build | Out-Null
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /optimize+ /out:contrast-build/TargetTextureContrast.exe TargetTextureContrast.cs
+python build_contrast.py --pack
+python verify_contrast.py
+python install_contrast.py --install
+python install_contrast.py --check
+```
+
+The build reads your game files and writes the BA2, a preview, and a coverage report
+to `contrast-build`. Run `python build_contrast.py` to generate a scan report without
+building a BA2. Run `python install_contrast.py` to preview installation without
+writing to the game. The installer checks for overlaps with the active custom archive
+list and backs up each existing file it replaces. To remove the overlay, remove
+`AppalachiaTargetContrast.ba2` from `sResourceArchive2List` while the game is closed.
 
 ## Limits
 
